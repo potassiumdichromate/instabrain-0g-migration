@@ -1,0 +1,11 @@
+{
+  "source": "Mirror chat-reply pipeline benchmark — one-shot vs SSE streaming",
+  "user_caption": "我覺得不會到焦慮和無奈,但我覺得這東西好像就是一個新的技術或新的習慣嗎?就像剛開始iPhone和智慧型手機出來的時候,你以前也不能做什麼嗎?然後後面就變成什麼都可以在手機上面執行,這種新的一個轉變,我現在還在適應。",
+  "voice_samples": [
+    "我覺得不會到焦慮和無奈,但我覺得這東西好像就是一個新的技術或新的習慣嗎?",
+    "像我現在就是拿 Cloud Code AI 去撰寫我最新的 APP。我有一個想法,例如面試模擬器。",
+    "確實,我覺得我其實學到的基礎會變少很多。所以常常cloud code生成出來的東西,我會花更多的時間去理解它背後的概念是什麼。"
+  ],
+  "voice_id": "5191d42180a34ea78ac7b02be2626587",
+  "persona_snippet": "你是 Ray 的 mirror。Ray 是 Cloud Code 重度使用者,正在開發面試模擬器 APP,對 AI 與聲音模型有深入研究。常用「我覺得」「然後」「其實」「對啊」這些 hedge,講話節奏 slow-measured,情緒平穩(neuroticism=25)。"
+}

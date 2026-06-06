@@ -1,0 +1,284 @@
+=========================================================================
+ App Store Connect — Copy-Paste Pack — Mirror 1.0.1
+=========================================================================
+
+Build:   20
+Version: 1.0.1
+Date:    2026-05-13
+
+Each block below sits between "<<<" and ">>>" — copy the inner content
+straight into the matching ASC field.
+
+Canonical long-form source: ./APP_STORE_LISTING.md (do not edit ASC
+directly without backporting to that file).
+
+
+=========================================================================
+ 1. What's New in This Version  (per-version, requires re-submission)
+=========================================================================
+
+─── 繁體中文 (Primary) ───────────────────────────────────────────────────
+<<<
+1.0.1 全新體驗
+• 重新設計的引導流程：用 Serin 的面試開場稿讓你立刻聽見「Mirror 版本」優化前後的差別
+• 模擬面試操作列改成像素風凸起按鈕 + 順序化引導，每一步該按哪都看得到
+• 校準完成的語音不會再跟導覽聲音搶話了
+• 聲紋雷達圖支援多語言標籤、頭像置中、一鍵分享圖片
+• 修正首次麥克風授權的競態與多處小互動瑕疵
+>>>
+
+─── English ─────────────────────────────────────────────────────────────
+<<<
+What's new in 1.0.1
+• Brand-new onboarding — hear Serin's interview opener turn into the confident Mirror version side-by-side
+• Mock interview dock rebuilt with pixel-art raised buttons and a guided step-by-step flow
+• Welcome greeting and onboarding tour no longer overlap on first launch
+• Voice fingerprint radar chart now supports multilingual labels and one-tap share image
+• Smoother first-time mic permission plus many small polish fixes
+>>>
+
+─── 日本語 ───────────────────────────────────────────────────────────────
+<<<
+1.0.1のアップデート
+• オンボーディングを刷新：Serinの面接冒頭がMirrorで自信のある言い回しに変わる瞬間を聴き比べ
+• 模擬面接ドックをピクセルアート風の立体ボタンとステップ式ガイドに刷新
+• 起動時のウェルカム音声とチュートリアル音声が重ならないように修正
+• 声紋レーダーチャートが多言語ラベル表示とワンタップ画像共有に対応
+• 初回マイク許可周りの不具合と細かな表示の調整を多数実施
+>>>
+
+
+=========================================================================
+ 2. Promotional Text  (≤170 chars, editable WITHOUT re-submission)
+=========================================================================
+
+─── 繁體中文 ─────────────────────────────────────────────────────────────
+<<<
+全新 Serin 面試示範 × 像素風凸起操作列 × 多語言聲紋雷達。Mirror 聽你說、評你說、再用你自己的聲音說一次更好的版本。
+>>>
+
+─── English ─────────────────────────────────────────────────────────────
+<<<
+New Serin interview demo, pixel-art raised dock, multilingual voice radar. Speak — and hear Mirror reply with a better version in your own voice.
+>>>
+
+─── 日本語 ───────────────────────────────────────────────────────────────
+<<<
+新Serin面接デモ、ピクセルアート風立体ドック、多言語声紋レーダー。話せば、自分の声で「もっと良い言い方」が返ってくる。
+>>>
+
+
+=========================================================================
+ 3. Subtitle  (≤30 chars; usually set once, can be updated each version)
+=========================================================================
+
+─── 繁體中文 ─────────────────────────────────────────────────────────────
+<<<
+AI 面試與口語練習教練
+>>>
+
+─── English ─────────────────────────────────────────────────────────────
+<<<
+AI interview & speech coach
+>>>
+
+─── 日本語 ───────────────────────────────────────────────────────────────
+<<<
+AI面接・スピーチコーチ
+>>>
+
+
+=========================================================================
+ 4. Keywords  (≤100 chars total per locale, comma-separated, NO spaces
+              after commas — Apple does not stem or treat them as one
+              search blob; you waste characters per space.)
+=========================================================================
+
+─── 繁體中文 ─────────────────────────────────────────────────────────────
+<<<
+面試,口說,AI教練,演講,工作,職涯,語音,練習,FAANG,雅思,簡報,自我介紹
+>>>
+
+─── English ─────────────────────────────────────────────────────────────
+<<<
+interview,practice,AI coach,speech,job,career,voice,TTS,prep,communication,FAANG,IELTS
+>>>
+
+─── 日本語 ───────────────────────────────────────────────────────────────
+<<<
+面接,スピーチ,AIコーチ,就活,IELTS,TOEFL,プレゼン,音声練習,キャリア
+>>>
+
+
+=========================================================================
+ 5. Description  (≤4000 chars per locale; first 2–3 lines visible on the
+                  storefront before "more" — keep the hook tight.)
+=========================================================================
+
+─── 繁體中文 ─────────────────────────────────────────────────────────────
+<<<
+Mirror 是一款 AI 語音教練，幫你用「自己的聲音」練習工作面試、簡報，還有那些你一直在逃避的對話。
+
+怎麼運作
+1. 錄下你對某個問題的口語回答
+2. Mirror 會轉錄、評分，並重寫成更清晰、有結構、更有自信的版本
+3. 用你自己 clone 出來的聲音播放優化版本——讓「更好的自己」聽起來不遙遠
+
+為什麼非你的聲音不可
+多數面試 App 只告訴你該說什麼。Mirror 讓你親耳聽到「如果我這樣回答會是什麼感覺」。當「我剛剛說的」與「我本來可以說的」用同一個聲音呈現，差距就具體了。
+
+功能
+• 聲音簽章：30 秒建立你個人的語音模型
+• 模擬面試：行為題、技術題、案例題（英 / 中 / 日 三語）
+• 雙版本對比：原始回答與優化版本並排回放
+• 聲紋雷達：CONF / WARM / HUMOR / CLAR / PRES 五維 OCEAN 分析，一鍵分享圖片
+• 練習歷程：每一輪、每一個評分、每一次重寫都留底
+• 隱私優先：你的語音檔案私屬於你的帳號，不會被用來訓練共用模型
+
+適合誰用
+• 準備 FAANG / 顧問業 / 投資銀行面試的求職者
+• 想練習 pitch、投資人對談的創業者
+• 準備 IELTS / TOEFL 口說的學生
+• 任何要進行困難一對一對話的人
+
+隱私說明
+你的語音樣本私存於你的帳號。你隨時可以在 App 內一鍵刪除全部資料（Studio → Account → Delete account）。我們不販售資料、不投廣告，也不會把你的聲音分享給除了我們依賴的 AI 服務商以外的任何人（完整細節見隱私政策）。
+
+Mirror 由獨立開發者打造。每一個功能上線都是因為「真的讓練習變更好」，不是因為它「容易做成長駭客」。有任何回饋歡迎來信，我會親自讀。
+
+支援語言：英文、繁體中文、日文
+系統需求：iOS 17+、麥克風授權
+>>>
+
+─── English ─────────────────────────────────────────────────────────────
+<<<
+Mirror is an AI speech coach that helps you practice job interviews, presentations, and conversations you've been avoiding — in your own voice.
+
+How it works
+1. Record your spoken answer to a question
+2. Mirror transcribes, scores, and rewrites it for clarity, structure, and confidence
+3. Hear the optimized version played back in your own cloned voice — so the upgrade feels reachable, not foreign
+
+Why your own voice matters
+Most coaching apps tell you what to say. Mirror shows you how it would sound coming from you. The gap between "what I said" and "what I could have said" disappears the moment you hear it.
+
+Features
+• Voice signature: build your personal voice model in 30 seconds
+• Mock interview flow: behavioral, technical, case prompts (English / 中文 / 日本語)
+• Side-by-side replay: your original answer next to the optimized version
+• Voice radar chart: CONF / WARM / HUMOR / CLAR / PRES — five-axis Big-Five style analysis, one-tap shareable image
+• Session history: review every round, every score, every rewrite
+• Privacy-first: voice files are private to your account, never used to train shared models
+
+Use cases
+• Job seekers preparing for FAANG / consulting / banking interviews
+• Founders rehearsing pitches and investor calls
+• Students practicing for IELTS / TOEFL speaking sections
+• Anyone preparing a difficult one-on-one conversation
+
+Privacy
+Your voice samples are stored privately in your account. You can delete every byte from inside the app at any time (Studio → Account → Delete account). We don't sell data, run ads, or share your voice with anyone outside the AI providers we depend on (full details in our privacy policy).
+
+Mirror is built by a solo founder. Every feature ships because it makes the practice better — nothing because it's growth-hackable. If you have feedback, email us; we read everything.
+
+Languages: English, Traditional Chinese, Japanese
+Requires: iOS 17+, microphone access
+>>>
+
+─── 日本語 ───────────────────────────────────────────────────────────────
+<<<
+Mirror は、就職面接・プレゼンテーション・避けてきた難しい会話を「自分の声で」練習できるAIスピーチコーチです。
+
+使い方
+1. 質問への回答を音声で録音する
+2. Mirror が文字起こしし、採点し、より明確で構造的かつ自信のある表現に書き換える
+3. クローンされたあなたの声で最適化バージョンを再生 — より良い自分の姿が手の届く距離に
+
+なぜ「あなたの声」が重要か
+多くのコーチングアプリは「何を言うべきか」を教えます。Mirror は「もしあなたが言ったらどう聞こえるか」を見せます。「自分が言ったこと」と「自分が言えたこと」の差が、初めて具体になります。
+
+主な機能
+• Voice Signature: 30秒であなた専用の音声モデルを構築
+• 模擬面接フロー: 行動・技術・ケース問題（英・中・日）
+• サイドバイサイド再生: 元の回答と最適化版を並べて聴き比べ
+• 声紋レーダー: CONF / WARM / HUMOR / CLAR / PRES の5軸分析、ワンタップで画像共有
+• セッション履歴: ラウンド・スコア・書き換えをすべて記録
+• プライバシー第一: 音声データはあなたのアカウントに非公開保存
+
+おすすめの使用シーン
+• FAANG・コンサル・投資銀行の面接準備
+• ピッチや投資家との対話を練習する起業家
+• IELTS / TOEFL のスピーキング対策
+• 重要な1対1の会話を控えている人
+
+プライバシーについて
+音声サンプルはあなたのアカウントに非公開で保存されます。アプリ内からいつでも全データを削除できます (Studio → Account → Delete account)。データの販売・広告掲載・第三者への音声共有は行いません (詳細はプライバシーポリシー)。
+
+Mirror は個人開発者が作っています。「練習を本当に良くする」から機能を実装します。フィードバックはメールでどうぞ — 全部読みます。
+
+対応言語: 英語、繁体字中国語、日本語
+動作環境: iOS 17 以上、マイクへのアクセス許可
+>>>
+
+
+=========================================================================
+ 6. Reviewer Notes  (App Review Information → Notes)
+=========================================================================
+
+<<<
+Test account for sign-in required screens:
+  Email:    allcare.rickray+apple@gmail.com
+  Password: MirrorReview2026!
+  Credits:  pre-loaded with 9999 credits (voice cloning + report generation)
+
+How to test:
+1. Sign in with the test account above (Apple Sign-In also enabled).
+2. Onboarding is a 5-screen flow (language → goal → name → mic → aha
+   demo). The mic permission prompt appears on screen 4; tapping
+   "Enable microphone" is required to complete onboarding.
+3. After onboarding the user lands on the Mirror tab. Pick "面試 / Mock
+   Interview" from the scenario dial at the top.
+4. Tap "Start Mock Interview". Three drafting methods are available:
+   type, speak, or AI-generate. AI-generate uses pre-loaded credits.
+5. Voice features rely on the microphone. Audio is processed server-side
+   (Deepgram for transcription, Fish Audio for voice cloning, Gemini for
+   coaching analysis); recordings are stored in private Supabase buckets
+   scoped per user.
+
+Notes:
+• Voice cloning takes 30–60 s on first calibration. The test account is
+  pre-calibrated so review can skip that step.
+• No ads, no in-app purchases enabled in this build.
+• Export compliance: no non-exempt encryption (HTTPS only).
+• Web support page: https://mirror.instabrain.app/support
+• Privacy policy:   https://mirror.instabrain.app/privacy
+>>>
+
+
+=========================================================================
+ 7. Categories  (one-time setup, rarely changes)
+=========================================================================
+
+Primary category   : Education
+Secondary category : Productivity
+
+
+=========================================================================
+ ASC navigation cheatsheet — paste-order
+=========================================================================
+
+URL: https://appstoreconnect.apple.com/apps/6764643543
+
+Sidebar → "App Store" → "+ Version or Platform" → 1.0.1
+
+  1. Promotional Text          → block #2 (per locale)
+  2. Description               → block #5 (per locale)
+  3. Keywords                  → block #4 (per locale)
+  4. Subtitle (if changing)    → block #3 (per locale)
+  5. What's New in This Version → block #1 (per locale)
+  6. Build → select build 20 (1.0.1)
+  7. App Review Information → Notes → block #6
+  8. Top-right "Add for Review" → "Submit to App Review"
+
+Tip: ASC autosaves each field on blur; you won't see a Save button. Watch
+for the "Saved" tag next to the field name.

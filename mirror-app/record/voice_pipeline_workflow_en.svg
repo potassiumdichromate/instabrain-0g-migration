@@ -1,0 +1,369 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1380" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+    <marker id="aG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#94a3b8"/></marker>
+    <marker id="aO" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#FF4A1C"/></marker>
+    <marker id="aP" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#7c3aed"/></marker>
+    <marker id="aA" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#d97706"/></marker>
+    <marker id="aE" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#059669"/></marker>
+    <marker id="aB" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#3b82f6"/></marker>
+  </defs>
+
+  <text x="740" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#1A1A1A" letter-spacing="-0.5">Mirror Voice Pipeline Workflow</text>
+  <text x="740" y="56" text-anchor="middle" font-size="12" fill="#6b7280">Voice Input → Caption → (Memory · Calibration · Signature · Persona) → Chat OR Optimize → Fish TTS → Audio</text>
+
+  <!-- ============================================================ -->
+  <!-- PHASE 1: USER INPUT -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="580" y="80" width="320" height="65" rx="32" fill="#1A1A1A"/>
+    <text x="740" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">USER VOICE INPUT</text>
+    <text x="740" y="123" text-anchor="middle" font-size="10" fill="#FFB59A">expo-av (RecordingOptions.HIGH_QUALITY) → m4a blob</text>
+    <text x="740" y="136" text-anchor="middle" font-size="9" fill="#FF8A66">VoiceInput.tsx · onCaptionComplete callback</text>
+  </g>
+
+  <line x1="740" y1="145" x2="740" y2="175" stroke="#94a3b8" stroke-width="2" marker-end="url(#aG)"/>
+
+  <!-- ============================================================ -->
+  <!-- PHASE 2: CAPTION (Gemini Flash audio-in) -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="540" y="180" width="400" height="120" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <rect x="540" y="180" width="400" height="32" rx="10" fill="#d97706"/>
+    <rect x="540" y="198" width="400" height="14" fill="#d97706"/>
+    <text x="740" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">POST /api/voice/caption — Gemini 2.5 Flash (audio-in)</text>
+    <text x="555" y="232" font-size="9" font-weight="600" fill="#92400e">Input:</text>
+    <text x="585" y="232" font-size="9" fill="#4b5563">audio/m4a (form upload, max 8MB) + scenario_id</text>
+    <text x="555" y="248" font-size="9" font-weight="600" fill="#92400e">Charge:</text>
+    <text x="591" y="248" font-size="9" fill="#4b5563">caption_flash = 6 credits (cold-start = caption_pro 17)</text>
+    <text x="555" y="264" font-size="9" font-weight="600" fill="#92400e">Output:</text>
+    <text x="593" y="264" font-size="9" fill="#059669">{ id, plain_transcript, tagged_transcript, canonical_tags, events, style_signature }</text>
+    <text x="555" y="280" font-size="9" font-weight="600" fill="#92400e">Storage:</text>
+    <text x="600" y="280" font-size="9" fill="#4b5563">audio_url → Supabase Storage (24h TTL); row → voice_captions</text>
+  </g>
+
+  <!-- 4-way split point -->
+  <line x1="740" y1="300" x2="740" y2="335" stroke="#94a3b8" stroke-width="2" marker-end="url(#aG)"/>
+  <circle cx="740" cy="345" r="6" fill="#94a3b8"/>
+  <text x="755" y="343" font-size="9" font-weight="600" fill="#475569">caption.id + plain_transcript fan-out</text>
+
+  <line x1="740" y1="345" x2="160" y2="395" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="740" y1="345" x2="450" y2="395" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="740" y1="345" x2="1020" y2="395" stroke="#FF4A1C" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="740" y1="345" x2="1320" y2="395" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- ============================================================ -->
+  <!-- BRANCH 1: MEMORY EXTRACT -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="20" y="395" width="290" height="115" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="20" y="395" width="290" height="32" rx="10" fill="#7c3aed"/>
+    <rect x="20" y="413" width="290" height="14" fill="#7c3aed"/>
+    <text x="165" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">/api/memory/extract (background)</text>
+    <text x="35" y="445" font-size="9" font-weight="600" fill="#5b21b6">Trigger:</text>
+    <text x="75" y="445" font-size="9" fill="#4b5563">handleCaptionComplete (fire-and-forget)</text>
+    <text x="35" y="461" font-size="9" font-weight="600" fill="#5b21b6">Charge:</text>
+    <text x="73" y="461" font-size="9" fill="#4b5563">memory_extract = 1 credit</text>
+    <text x="35" y="477" font-size="9" font-weight="600" fill="#5b21b6">Gemini:</text>
+    <text x="73" y="477" font-size="9" fill="#4b5563">extract → fact / preference / emotion / unresolved / milestone</text>
+    <text x="35" y="493" font-size="9" font-weight="600" fill="#5b21b6">Store:</text>
+    <text x="65" y="493" font-size="9" fill="#059669">mind_post_memories (importance 0–1)</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- BRANCH 2: SIGNATURE AGGREGATION (only at calibration finalize) -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="320" y="395" width="280" height="115" rx="10" fill="#fff" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="320" y="395" width="280" height="32" rx="10" fill="#10b981"/>
+    <rect x="320" y="413" width="280" height="14" fill="#10b981"/>
+    <text x="460" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">/api/calibration/finalize</text>
+    <text x="335" y="445" font-size="9" font-weight="600" fill="#065f46">Trigger:</text>
+    <text x="375" y="445" font-size="9" fill="#4b5563">5 rounds confirmed (useCalibration)</text>
+    <text x="335" y="461" font-size="9" font-weight="600" fill="#065f46">Aggregate:</text>
+    <text x="395" y="461" font-size="9" fill="#4b5563">last 7 captions → pace, arc, canonical_tag dist</text>
+    <text x="335" y="477" font-size="9" font-weight="600" fill="#065f46">Big Five:</text>
+    <text x="385" y="477" font-size="9" fill="#4b5563">Gemini Flash on concat tagged transcripts</text>
+    <text x="335" y="493" font-size="9" font-weight="600" fill="#065f46">Upsert:</text>
+    <text x="378" y="493" font-size="9" fill="#059669">voice_signatures + clone (longest)</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- BRANCH 3: CALIBRATION DIALOGUE (only when no voice clone) -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="610" y="395" width="290" height="115" rx="10" fill="#fff" stroke="#FF4A1C" stroke-width="1.5"/>
+    <rect x="610" y="395" width="290" height="32" rx="10" fill="#FF4A1C"/>
+    <rect x="610" y="413" width="290" height="14" fill="#FF4A1C"/>
+    <text x="755" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">/api/calibration/next-question (R 2-5)</text>
+    <text x="625" y="445" font-size="9" font-weight="600" fill="#9C2A0E">Trigger:</text>
+    <text x="665" y="445" font-size="9" fill="#4b5563">voiceId === null + scenario=general</text>
+    <text x="625" y="461" font-size="9" font-weight="600" fill="#9C2A0E">Strategy:</text>
+    <text x="670" y="461" font-size="9" fill="#4b5563">R1 open · R2 dig deeper · R3 challenge · R4 emotion · R5 hypothetical</text>
+    <text x="625" y="477" font-size="9" font-weight="600" fill="#9C2A0E">Gemini:</text>
+    <text x="665" y="477" font-size="9" fill="#4b5563">topic + history (≤4) → next question (1-3 sentences)</text>
+    <text x="625" y="493" font-size="9" font-weight="600" fill="#9C2A0E">Output:</text>
+    <text x="663" y="493" font-size="9" fill="#059669">{ question } → useSpeak → Mirror speaks to user</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- BRANCH 4: CHAT REPLY OR SCENARIO OPTIMIZE -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="910" y="395" width="290" height="115" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="910" y="395" width="290" height="32" rx="10" fill="#3b82f6"/>
+    <rect x="910" y="413" width="290" height="14" fill="#3b82f6"/>
+    <text x="1055" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">scenario.mode dispatch</text>
+    <text x="925" y="445" font-size="9" font-weight="600" fill="#1e40af">if 'chat':</text>
+    <text x="975" y="445" font-size="9" fill="#4b5563">→ /api/chat/reply (persona + memories)</text>
+    <text x="925" y="461" font-size="9" font-weight="600" fill="#1e40af">if 'coach':</text>
+    <text x="980" y="461" font-size="9" fill="#4b5563">→ /api/scenario/optimize (framework × intensity)</text>
+    <text x="925" y="477" font-size="9" font-weight="600" fill="#1e40af">if 'script':</text>
+    <text x="978" y="477" font-size="9" fill="#4b5563">→ /api/scenario/optimize (confession = EMOTIONAL_PACING)</text>
+    <text x="925" y="493" font-size="9" font-weight="600" fill="#1e40af">if calib:</text>
+    <text x="975" y="493" font-size="9" fill="#4b5563">→ calibration.submitUserReply (R1-5 answer)</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- BRANCH 5 (right edge): VOICE CLONE (fired by finalize) -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="1210" y="395" width="240" height="115" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="1210" y="395" width="240" height="32" rx="10" fill="#f59e0b"/>
+    <rect x="1210" y="413" width="240" height="14" fill="#f59e0b"/>
+    <text x="1330" y="417" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Fish Audio — Voice Clone</text>
+    <text x="1225" y="445" font-size="9" font-weight="600" fill="#92400e">When:</text>
+    <text x="1259" y="445" font-size="9" fill="#4b5563">inside finalize, if not cloned</text>
+    <text x="1225" y="461" font-size="9" font-weight="600" fill="#92400e">Sample:</text>
+    <text x="1265" y="461" font-size="9" fill="#4b5563">longest audio (download)</text>
+    <text x="1225" y="477" font-size="9" font-weight="600" fill="#92400e">API:</text>
+    <text x="1248" y="477" font-size="9" fill="#4b5563">api.fish.audio/model</text>
+    <text x="1225" y="493" font-size="9" font-weight="600" fill="#92400e">Result:</text>
+    <text x="1262" y="493" font-size="9" fill="#059669">users.voice_id written</text>
+  </g>
+
+  <!-- Arrow Memory & Signature → Persona -->
+  <line x1="165" y1="510" x2="450" y2="555" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#aP)"/>
+  <line x1="460" y1="510" x2="600" y2="555" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#aE)"/>
+
+  <!-- ============================================================ -->
+  <!-- PERSONA PROMPT GENERATION -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="100" y="555" width="800" height="120" rx="12" fill="#fff" stroke="#FF4A1C" stroke-width="2"/>
+    <rect x="100" y="555" width="800" height="35" rx="12" fill="#FF4A1C"/>
+    <rect x="100" y="575" width="800" height="15" fill="#FF4A1C"/>
+    <text x="500" y="578" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">★ Persona Prompt Generation (lib/coaching/personaPrompt.ts) — runs in finalize + regenerate</text>
+    <text x="120" y="610" font-size="10" font-weight="700" fill="#9C2A0E">Input:</text>
+    <text x="160" y="610" font-size="9" fill="#4b5563">display_name + interests + Big Five + pace + arc + top-10 memories (importance DESC)</text>
+    <text x="120" y="628" font-size="10" font-weight="700" fill="#9C2A0E">Gemini Flash:</text>
+    <text x="200" y="628" font-size="9" fill="#4b5563">200-350 word system prompt · structure: identity → Big Five → pace → memory hooks → reply rules</text>
+    <text x="120" y="646" font-size="10" font-weight="700" fill="#9C2A0E">Config:</text>
+    <text x="166" y="646" font-size="9" fill="#4b5563">thinkingBudget: 0 · maxOutputTokens: 3072 · safety BLOCK_NONE · temp 0.55</text>
+    <text x="120" y="664" font-size="10" font-weight="700" fill="#9C2A0E">Store:</text>
+    <text x="158" y="664" font-size="9" fill="#059669">creator_personas { base_system_prompt, source: 'mirror_calibration' / 'mirror_regenerate', confidence: 0.6 }</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- CHAT REPLY (left flow) -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="60" y="710" width="400" height="200" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="60" y="710" width="400" height="35" rx="12" fill="#3b82f6"/>
+    <rect x="60" y="730" width="400" height="15" fill="#3b82f6"/>
+    <text x="260" y="733" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Flow A — Chat /api/chat/reply</text>
+
+    <text x="80" y="765" font-size="10" font-weight="700" fill="#1e40af">Step 1 — Load context</text>
+    <text x="80" y="780" font-size="9" fill="#4b5563">• creator_personas.base_system_prompt → {persona} slot</text>
+    <text x="80" y="795" font-size="9" fill="#4b5563">• mind_post_memories TOP 5 by retention_score → {memories}</text>
+    <text x="80" y="810" font-size="9" fill="#4b5563">• caption.plain_transcript → {transcript}</text>
+
+    <text x="80" y="832" font-size="10" font-weight="700" fill="#1e40af">Step 2 — Gemini Flash reply</text>
+    <text x="80" y="847" font-size="9" fill="#4b5563">responseSchema: { reply: STRING } · safety BLOCK_NONE</text>
+    <text x="80" y="862" font-size="9" fill="#4b5563">thinkingBudget: 0 · maxOutputTokens: 2048</text>
+
+    <text x="80" y="884" font-size="10" font-weight="700" fill="#1e40af">Step 3 — Charge + Return</text>
+    <text x="80" y="899" font-size="9" fill="#059669">memory_recall = 1 credit · { reply, memories_used, _debug }</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- SCENARIO OPTIMIZE (right flow) -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="500" y="710" width="930" height="200" rx="12" fill="#fff" stroke="#a855f7" stroke-width="2"/>
+    <rect x="500" y="710" width="930" height="35" rx="12" fill="#a855f7"/>
+    <rect x="500" y="730" width="930" height="15" fill="#a855f7"/>
+    <text x="965" y="733" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Flow B — Interview / Report / Confession (coach / script) /api/scenario/optimize · Two-Axis L1+L2</text>
+
+    <!-- Step boxes in row -->
+    <rect x="515" y="760" width="170" height="55" rx="6" fill="#fae8ff" stroke="#e879f9" stroke-width="1"/>
+    <text x="600" y="778" text-anchor="middle" font-size="10" font-weight="700" fill="#86198f">1. computeIntensity</text>
+    <text x="600" y="793" text-anchor="middle" font-size="8" fill="#a21caf">sliderDelta → 0–10</text>
+    <text x="600" y="806" text-anchor="middle" font-size="8" fill="#a21caf">camp = assertive/neutral/hesitant</text>
+
+    <text x="691" y="790" font-size="14" fill="#a855f7">→</text>
+
+    <rect x="710" y="760" width="170" height="55" rx="6" fill="#fae8ff" stroke="#e879f9" stroke-width="1"/>
+    <text x="795" y="778" text-anchor="middle" font-size="10" font-weight="700" fill="#86198f">2. Pick Framework</text>
+    <text x="795" y="793" text-anchor="middle" font-size="8" fill="#a21caf">interview→STAR · report→Pyramid</text>
+    <text x="795" y="806" text-anchor="middle" font-size="8" fill="#a21caf">override by interview_profile.subtype</text>
+
+    <text x="886" y="790" font-size="14" fill="#a855f7">→</text>
+
+    <rect x="905" y="760" width="240" height="55" rx="6" fill="#fae8ff" stroke="#e879f9" stroke-width="1"/>
+    <text x="1025" y="778" text-anchor="middle" font-size="10" font-weight="700" fill="#86198f">3. L1 Gemini Flash rewrite</text>
+    <text x="1025" y="793" text-anchor="middle" font-size="8" fill="#a21caf">tier-specific prompt + framework body</text>
+    <text x="1025" y="806" text-anchor="middle" font-size="8" fill="#a21caf">→ optimized + emphasis_terms + loud_segment</text>
+
+    <text x="1151" y="790" font-size="14" fill="#a855f7">→</text>
+
+    <rect x="1170" y="760" width="240" height="55" rx="6" fill="#fae8ff" stroke="#e879f9" stroke-width="1"/>
+    <text x="1290" y="778" text-anchor="middle" font-size="10" font-weight="700" fill="#86198f">4. L2 tagInjector (paired)</text>
+    <text x="1290" y="793" text-anchor="middle" font-size="8" fill="#a21caf">[emphasis]X[/emphasis] · [loud] · [measured]</text>
+    <text x="1290" y="806" text-anchor="middle" font-size="8" fill="#a21caf">strip banned tags per camp</text>
+
+    <!-- Returns annotation -->
+    <rect x="515" y="830" width="895" height="32" rx="4" fill="#fdf4ff"/>
+    <text x="965" y="848" text-anchor="middle" font-size="10" fill="#86198f">Return: { original, optimized, optimized_tagged, adjustments[], intensity_level/camp/label, score_tier, framework_label, coaching_tips[] }</text>
+
+    <text x="515" y="881" font-size="10" font-weight="700" fill="#86198f">Charge:</text>
+    <text x="565" y="881" font-size="9" fill="#4b5563">scenario_optimize = 8 credits</text>
+    <text x="780" y="881" font-size="10" font-weight="700" fill="#c2410c">⚠ persona NOT injected (gap)</text>
+    <text x="965" y="881" font-size="9" fill="#4b5563">→ OptimizedCard render + speak(optimized_tagged)</text>
+  </g>
+
+  <!-- Arrows from chat-reply and scenario-optimize down to TTS -->
+  <line x1="260" y1="910" x2="260" y2="950" stroke="#3b82f6" stroke-width="2" marker-end="url(#aB)"/>
+  <line x1="965" y1="910" x2="965" y2="950" stroke="#a855f7" stroke-width="2" marker-end="url(#aP)"/>
+
+  <!-- ============================================================ -->
+  <!-- TEXT → SPEAK (useSpeak hook) -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="60" y="955" width="1370" height="100" rx="12" fill="#fff" stroke="#FF4A1C" stroke-width="2"/>
+    <rect x="60" y="955" width="1370" height="35" rx="12" fill="#FF4A1C"/>
+    <rect x="60" y="975" width="1370" height="15" fill="#FF4A1C"/>
+    <text x="745" y="978" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">useSpeak.speak(text) — bubble + TTS coordinator</text>
+
+    <text x="80" y="1010" font-size="10" font-weight="700" fill="#9C2A0E">1.</text>
+    <text x="100" y="1010" font-size="10" fill="#4b5563">await player.stop()</text>
+    <text x="220" y="1010" font-size="9" fill="#9ca3af">(prevent overlap with previous TTS)</text>
+
+    <text x="380" y="1010" font-size="10" font-weight="700" fill="#9C2A0E">2.</text>
+    <text x="400" y="1010" font-size="10" fill="#4b5563">splitSentences(text)</text>
+    <text x="540" y="1010" font-size="9" fill="#9ca3af">(zh/en sentence-end + 28-char cap)</text>
+
+    <text x="780" y="1010" font-size="10" font-weight="700" fill="#9C2A0E">3.</text>
+    <text x="800" y="1010" font-size="10" fill="#4b5563">synthesizeSpeech(text, voiceId)</text>
+    <text x="1010" y="1010" font-size="9" fill="#9ca3af">(call backend TTS)</text>
+
+    <text x="80" y="1035" font-size="10" font-weight="700" fill="#9C2A0E">4.</text>
+    <text x="100" y="1035" font-size="10" fill="#4b5563">player.play(localUri)</text>
+    <text x="240" y="1035" font-size="9" fill="#9ca3af">(expo-av AudioSession + onSpeakStart fires scene state)</text>
+
+    <text x="700" y="1035" font-size="10" font-weight="700" fill="#9C2A0E">5.</text>
+    <text x="720" y="1035" font-size="10" fill="#4b5563">cache lastUriRef + lastTextRef</text>
+    <text x="935" y="1035" font-size="9" fill="#FF4A1C">→ "Replay" button skips TTS, replays cached audio</text>
+  </g>
+
+  <line x1="745" y1="1055" x2="745" y2="1090" stroke="#FF4A1C" stroke-width="2" marker-end="url(#aO)"/>
+
+  <!-- ============================================================ -->
+  <!-- FISH TTS -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="450" y="1095" width="600" height="105" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="450" y="1095" width="600" height="35" rx="12" fill="#f59e0b"/>
+    <rect x="450" y="1115" width="600" height="15" fill="#f59e0b"/>
+    <text x="750" y="1118" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">POST /api/voice/tts → Fish Audio S2-Pro</text>
+    <text x="465" y="1148" font-size="9" font-weight="600" fill="#92400e">Headers:</text>
+    <text x="510" y="1148" font-size="9" fill="#4b5563">{ Authorization: Bearer ..., 'model': 's2-pro' }  ← s2-pro must go via header</text>
+    <text x="465" y="1164" font-size="9" font-weight="600" fill="#92400e">Body:</text>
+    <text x="500" y="1164" font-size="9" fill="#4b5563">{ text, format: 'mp3', mp3_bitrate: 128, latency: 'balanced', reference_id: users.voice_id }</text>
+    <text x="465" y="1180" font-size="9" font-weight="600" fill="#92400e">Charge:</text>
+    <text x="510" y="1180" font-size="9" fill="#4b5563">tts = ceil(chars / 1000) × 10 credits</text>
+    <text x="465" y="1196" font-size="9" font-weight="600" fill="#92400e">Output:</text>
+    <text x="510" y="1196" font-size="9" fill="#059669">audio/mp3 ArrayBuffer → expo-file-system writes to cacheDirectory</text>
+  </g>
+
+  <line x1="750" y1="1200" x2="750" y2="1235" stroke="#f59e0b" stroke-width="2" marker-end="url(#aA)"/>
+
+  <!-- ============================================================ -->
+  <!-- FINAL OUTPUT -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="500" y="1240" width="500" height="60" rx="30" fill="#1A1A1A"/>
+    <text x="750" y="1265" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">AUDIO OUTPUT</text>
+    <text x="750" y="1284" text-anchor="middle" font-size="10" fill="#FFB59A">expo-av Audio.Sound.createAsync → speaker plays + bubble sentence sync (positionMs)</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- LEGEND (Bottom Left) -->
+  <!-- ============================================================ -->
+  <rect x="20" y="1095" width="410" height="225" rx="8" fill="#fff" stroke="#e5e7eb" stroke-width="1" filter="url(#sh)"/>
+  <text x="40" y="1117" font-size="11" font-weight="700" fill="#374151">Legend — Models, Endpoints &amp; Costs</text>
+
+  <rect x="40" y="1128" width="10" height="10" rx="2" fill="#d97706"/>
+  <text x="58" y="1138" font-size="9" fill="#4b5563">Gemini 2.5 Flash — caption, chat, optimize, persona, calibration, memory, big5</text>
+  <rect x="40" y="1144" width="10" height="10" rx="2" fill="#f59e0b"/>
+  <text x="58" y="1154" font-size="9" fill="#4b5563">Fish Audio S2-Pro — TTS with paired bracket tags + voice clone</text>
+  <rect x="40" y="1160" width="10" height="10" rx="2" fill="#7c3aed"/>
+  <text x="58" y="1170" font-size="9" fill="#4b5563">Memory pipeline — extract (1) + recall (1) per chat turn</text>
+  <rect x="40" y="1176" width="10" height="10" rx="2" fill="#10b981"/>
+  <text x="58" y="1186" font-size="9" fill="#4b5563">Signature/Calibration — finalize aggregates last 7 captions + Big Five</text>
+  <rect x="40" y="1192" width="10" height="10" rx="2" fill="#FF4A1C"/>
+  <text x="58" y="1202" font-size="9" fill="#4b5563">Persona prompt — Mirror-specific system prompt, regeneratable</text>
+  <rect x="40" y="1208" width="10" height="10" rx="2" fill="#3b82f6"/>
+  <text x="58" y="1218" font-size="9" fill="#4b5563">Chat reply — persona + memories injected into Gemini prompt</text>
+  <rect x="40" y="1224" width="10" height="10" rx="2" fill="#a855f7"/>
+  <text x="58" y="1234" font-size="9" fill="#4b5563">Scenario optimize — framework × intensity → tagged transcript</text>
+
+  <text x="40" y="1255" font-size="10" font-weight="700" fill="#374151">Total per chat turn:</text>
+  <text x="40" y="1270" font-size="9" fill="#4b5563">caption (6) + memory_extract (1) + chat_reply (1) + tts (~10) ≈ 18 credits</text>
+
+  <text x="40" y="1290" font-size="10" font-weight="700" fill="#374151">Total per scenario optimize turn:</text>
+  <text x="40" y="1305" font-size="9" fill="#4b5563">caption (6) + memory_extract (1) + scenario_optimize (8) + tts (~12) ≈ 27 credits</text>
+
+  <!-- ============================================================ -->
+  <!-- STATS HUD MAPPING (Bottom Right) -->
+  <!-- ============================================================ -->
+  <g filter="url(#sh)">
+    <rect x="1080" y="1095" width="380" height="225" rx="8" fill="#fff" stroke="#FFB59A" stroke-width="1.5"/>
+    <rect x="1080" y="1095" width="380" height="32" rx="8" fill="#FF4A1C"/>
+    <rect x="1080" y="1111" width="380" height="16" fill="#FF4A1C"/>
+    <text x="1270" y="1116" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Stats HUD — Big Five → 5 bars (per scenario)</text>
+
+    <text x="1095" y="1148" font-size="9" font-weight="600" fill="#9C2A0E">CONF</text>
+    <text x="1135" y="1148" font-size="9" fill="#4b5563">= 0.5·E + 0.5·(100−N)</text>
+
+    <text x="1095" y="1164" font-size="9" font-weight="600" fill="#9C2A0E">WARM</text>
+    <text x="1135" y="1164" font-size="9" fill="#4b5563">= A</text>
+
+    <text x="1095" y="1180" font-size="9" font-weight="600" fill="#9C2A0E">HUMOR</text>
+    <text x="1140" y="1180" font-size="9" fill="#4b5563">= 0.6·O + 0.4·E</text>
+
+    <text x="1095" y="1196" font-size="9" font-weight="600" fill="#9C2A0E">CLAR</text>
+    <text x="1135" y="1196" font-size="9" fill="#4b5563">= C  (+ pace bump)</text>
+
+    <text x="1095" y="1212" font-size="9" font-weight="600" fill="#9C2A0E">PRES</text>
+    <text x="1135" y="1212" font-size="9" fill="#4b5563">= 0.4·E + 0.3·O + 0.3·(100−N) (+ arc bump)</text>
+
+    <text x="1095" y="1235" font-size="10" font-weight="700" fill="#9C2A0E">+ sliderDelta × 0.08/point per scenario:</text>
+    <text x="1095" y="1252" font-size="9" fill="#4b5563">interview {conf:+2, direct:+1, humor:−1}</text>
+    <text x="1095" y="1267" font-size="9" fill="#4b5563">report    {conf:+2, direct:+2, pace:+1, humor:−1}</text>
+    <text x="1095" y="1282" font-size="9" fill="#4b5563">confession {warmth:+2, emotionalDepth:+2}</text>
+    <text x="1095" y="1297" font-size="9" fill="#4b5563">chat       {} (pure baseline)</text>
+
+    <text x="1095" y="1315" font-size="9" font-style="italic" fill="#FF4A1C">→ HUD bars recompute on dial change (useMemo)</text>
+  </g>
+
+  <!-- Connection: persona feeds chat reply -->
+  <line x1="265" y1="675" x2="260" y2="710" stroke="#FF4A1C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#aO)"/>
+  <text x="270" y="697" font-size="8" fill="#FF4A1C">{persona}</text>
+
+  <!-- Persona is currently NOT used in optimize — show greyed dashed line -->
+  <line x1="500" y1="675" x2="965" y2="710" stroke="#9ca3af" stroke-width="1" stroke-dasharray="2,4"/>
+  <text x="700" y="697" font-size="8" font-style="italic" fill="#c2410c">⚠ persona not yet injected into optimize</text>
+</svg>

@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="frontendGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF4A1C"/>
+      <stop offset="100%" style="stop-color:#D93B12"/>
+    </linearGradient>
+    <linearGradient id="backendGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="dbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#059669"/>
+    </linearGradient>
+    <linearGradient id="aiGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#FF4A1C"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="600" y="36" text-anchor="middle" font-size="24" font-weight="700" fill="#1A1A1A" letter-spacing="-0.5">Mirror System Architecture</text>
+  <text x="600" y="58" text-anchor="middle" font-size="13" fill="#6b7280">Voice-RPG · Calibration → Persona → Per-Scenario Optimize · 2026-04-20</text>
+
+  <!-- ===== FRONTEND ===== -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="85" width="280" height="395" rx="12" fill="#fff" stroke="#FFB59A" stroke-width="1.5"/>
+    <rect x="40" y="85" width="280" height="48" rx="12" fill="url(#frontendGrad)"/>
+    <rect x="40" y="109" width="280" height="24" fill="url(#frontendGrad)"/>
+    <text x="180" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">FRONTEND</text>
+
+    <text x="60" y="155" font-size="12" font-weight="600" fill="#9C2A0E">Expo + React Native (iOS)</text>
+    <text x="60" y="173" font-size="10" fill="#6b7280">PixelText + react-i18next (zh-TW / en)</text>
+
+    <rect x="55" y="190" width="250" height="32" rx="6" fill="#FFF1ED"/>
+    <text x="70" y="210" font-size="11" font-weight="600" fill="#FF4A1C">2-Tab Navigation</text>
+    <text x="170" y="210" font-size="9" fill="#6b7280">Scenario · Profile</text>
+
+    <rect x="55" y="230" width="250" height="32" rx="6" fill="#FFF1ED"/>
+    <text x="70" y="250" font-size="11" font-weight="600" fill="#FF4A1C">5-Scenario Dial</text>
+    <text x="155" y="250" font-size="9" fill="#6b7280">chat / interview / report / confession / friends</text>
+
+    <rect x="55" y="270" width="250" height="32" rx="6" fill="#FFF1ED"/>
+    <text x="70" y="290" font-size="11" font-weight="600" fill="#FF4A1C">Calibration Mode</text>
+    <text x="170" y="290" font-size="9" fill="#6b7280">embedded in chat · 5-round dialogue</text>
+
+    <rect x="55" y="310" width="250" height="32" rx="6" fill="#FFF1ED"/>
+    <text x="70" y="330" font-size="11" font-weight="600" fill="#FF4A1C">InteractiveStage (Skia avatar)</text>
+    <text x="225" y="330" font-size="9" fill="#6b7280">scene state machine</text>
+
+    <rect x="55" y="350" width="250" height="32" rx="6" fill="#FFF1ED"/>
+    <text x="70" y="370" font-size="11" font-weight="600" fill="#FF4A1C">Voice Pipeline (Client)</text>
+    <text x="190" y="370" font-size="9" fill="#6b7280">expo-av + expo-file-system</text>
+
+    <rect x="55" y="390" width="120" height="28" rx="6" fill="#FFE0D3"/>
+    <text x="70" y="408" font-size="10" font-weight="600" fill="#9C2A0E">Onboarding Gate</text>
+    <rect x="185" y="390" width="120" height="28" rx="6" fill="#FFE0D3"/>
+    <text x="200" y="408" font-size="10" font-weight="600" fill="#9C2A0E">Supabase Auth</text>
+
+    <rect x="55" y="425" width="250" height="40" rx="6" fill="#fffbed"/>
+    <text x="65" y="441" font-size="10" font-weight="700" fill="#92400e">Hooks</text>
+    <text x="105" y="441" font-size="9" fill="#6b7280">useSpeak · useCalibration · useSession</text>
+    <text x="65" y="456" font-size="9" fill="#6b7280">useFocusEffect · useOnboarding · stats.ts</text>
+  </g>
+
+  <!-- ===== BACKEND ===== -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="85" width="440" height="395" rx="12" fill="#fff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <rect x="380" y="85" width="440" height="48" rx="12" fill="url(#backendGrad)"/>
+    <rect x="380" y="109" width="440" height="24" fill="url(#backendGrad)"/>
+    <text x="600" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">BACKEND — Next.js 16 on Vercel</text>
+
+    <!-- Voice -->
+    <text x="400" y="155" font-size="11" font-weight="700" fill="#5b21b6">Voice</text>
+    <rect x="395" y="162" width="195" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="405" y="178" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="435" y="178" font-size="9" fill="#4b5563">/api/voice/caption</text>
+    <rect x="395" y="186" width="195" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="405" y="202" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="435" y="202" font-size="9" fill="#4b5563">/api/voice/tts (Fish S2-Pro)</text>
+    <rect x="395" y="210" width="195" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="405" y="226" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="435" y="226" font-size="9" fill="#4b5563">/api/voice/signature/refresh</text>
+    <rect x="395" y="234" width="195" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="405" y="250" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="435" y="250" font-size="9" fill="#4b5563">/api/voice/clone-from-storage</text>
+
+    <!-- Sessions -->
+    <text x="400" y="278" font-size="11" font-weight="700" fill="#5b21b6">Sessions</text>
+    <rect x="395" y="285" width="195" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="405" y="301" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="435" y="301" font-size="9" fill="#4b5563">/api/chat/reply (chat)</text>
+    <rect x="395" y="309" width="195" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="405" y="325" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="435" y="325" font-size="9" fill="#4b5563">/api/scenario/optimize (coach)</text>
+
+    <!-- Right column: Calibration & Persona -->
+    <text x="610" y="155" font-size="11" font-weight="700" fill="#5b21b6">Calibration &amp; Persona</text>
+    <rect x="605" y="162" width="200" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="615" y="178" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="645" y="178" font-size="9" fill="#4b5563">/api/calibration/next-question</text>
+    <rect x="605" y="186" width="200" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="615" y="202" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="645" y="202" font-size="9" fill="#4b5563">/api/calibration/finalize</text>
+    <rect x="605" y="210" width="200" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="615" y="226" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="645" y="226" font-size="9" fill="#4b5563">/api/persona/regenerate ★new</text>
+
+    <!-- Memory -->
+    <text x="610" y="252" font-size="11" font-weight="700" fill="#5b21b6">Memory + Credits</text>
+    <rect x="605" y="259" width="200" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="615" y="275" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="645" y="275" font-size="9" fill="#4b5563">/api/memory/extract</text>
+    <rect x="605" y="283" width="200" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="615" y="299" font-size="9" font-weight="600" fill="#7c3aed">GET</text>
+    <text x="645" y="299" font-size="9" fill="#4b5563">/api/credits/balance</text>
+    <rect x="605" y="307" width="200" height="22" rx="4" fill="#f5f3ff"/>
+    <text x="615" y="323" font-size="9" font-weight="600" fill="#7c3aed">POST</text>
+    <text x="645" y="323" font-size="9" fill="#4b5563">/api/interview/profile/parse</text>
+
+    <!-- Coaching lib -->
+    <rect x="395" y="345" width="410" height="62" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+    <text x="600" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Coaching lib (src/lib/coaching/)</text>
+    <text x="408" y="380" font-size="9" fill="#6b21a8">frameworks.ts</text>
+    <text x="488" y="380" font-size="9" fill="#6b21a8">intensity.ts</text>
+    <text x="558" y="380" font-size="9" fill="#6b21a8">tagInjector.ts</text>
+    <text x="408" y="396" font-size="9" fill="#6b21a8">subtypes.ts</text>
+    <text x="478" y="396" font-size="9" fill="#6b21a8">personaPrompt.ts</text>
+    <text x="608" y="396" font-size="9" fill="#FF4A1C" font-weight="600">★ added today</text>
+
+    <!-- Status -->
+    <rect x="395" y="420" width="410" height="28" rx="6" fill="#dcfce7"/>
+    <text x="600" y="438" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">17 endpoints deployed · safetySettings BLOCK_NONE · thinkingBudget:0 (chat/reply, persona)</text>
+
+    <rect x="395" y="455" width="410" height="20" rx="4" fill="#fff7ed"/>
+    <text x="600" y="468" text-anchor="middle" font-size="9" font-weight="600" fill="#c2410c">⚠ scenario/optimize does not yet inject persona — fix in next session</text>
+  </g>
+
+  <!-- ===== AI SERVICES ===== -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="85" width="280" height="395" rx="12" fill="#fff" stroke="#fcd34d" stroke-width="1.5"/>
+    <rect x="880" y="85" width="280" height="48" rx="12" fill="url(#aiGrad)"/>
+    <rect x="880" y="109" width="280" height="24" fill="url(#aiGrad)"/>
+    <text x="1020" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">AI SERVICES</text>
+
+    <!-- Gemini -->
+    <rect x="895" y="145" width="250" height="135" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+    <text x="910" y="166" font-size="13" font-weight="700" fill="#92400e">Google Gemini 2.5 Flash</text>
+    <text x="910" y="184" font-size="9" fill="#78350f">Audio captioning (audio-in, structured JSON)</text>
+    <text x="910" y="198" font-size="9" fill="#78350f">Big Five scoring (last 7 transcripts)</text>
+    <text x="910" y="212" font-size="9" fill="#78350f">Calibration question generation (5-round)</text>
+    <text x="910" y="226" font-size="9" fill="#78350f">Chat reply (persona + 5 memories)</text>
+    <text x="910" y="240" font-size="9" fill="#78350f">Scenario optimize L1 rewrite (intensity tier)</text>
+    <text x="910" y="254" font-size="9" fill="#78350f">Persona prompt generation (memory hooks)</text>
+    <text x="910" y="268" font-size="9" fill="#78350f">Memory extract (fact / preference / emotion)</text>
+
+    <!-- Fish Audio -->
+    <rect x="895" y="290" width="250" height="100" rx="8" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
+    <text x="910" y="311" font-size="13" font-weight="700" fill="#92400e">Fish Audio S2-Pro</text>
+    <text x="910" y="328" font-size="9" fill="#78350f">TTS with paired prosody tags:</text>
+    <text x="918" y="343" font-size="9" fill="#92400e" font-weight="600">[emphasis]X[/emphasis] · [loud] · [measured]</text>
+    <text x="918" y="358" font-size="9" fill="#92400e" font-weight="600">[hesitating] · [thoughtful] · [soft]</text>
+    <text x="910" y="375" font-size="9" fill="#78350f">Voice clone (longest sample, train_mode=fast)</text>
+
+    <!-- Removed services -->
+    <rect x="895" y="400" width="250" height="58" rx="8" fill="#f5f5f5" stroke="#d1d5db" stroke-width="1"/>
+    <text x="910" y="418" font-size="11" font-weight="700" fill="#9ca3af">Not used in Mirror</text>
+    <text x="910" y="434" font-size="9" fill="#9ca3af">✗ Hume AI (Mirror uses Gemini for prosody)</text>
+    <text x="910" y="448" font-size="9" fill="#9ca3af">✗ Deepgram (caption returns transcript)</text>
+  </g>
+
+  <!-- ===== DATABASE ===== -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="500" width="280" height="295" rx="12" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+    <rect x="40" y="500" width="280" height="48" rx="12" fill="url(#dbGrad)"/>
+    <rect x="40" y="524" width="280" height="24" fill="url(#dbGrad)"/>
+    <text x="180" y="530" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">DATABASE — Supabase</text>
+
+    <text x="60" y="570" font-size="11" font-weight="600" fill="#065f46">PostgreSQL + Storage + Auth</text>
+
+    <rect x="55" y="582" width="250" height="22" rx="4" fill="#ecfdf5"/>
+    <text x="65" y="597" font-size="9" font-weight="600" fill="#047857">users</text>
+    <text x="100" y="597" font-size="8" fill="#6b7280">id, email, voice_id, display_name, interests</text>
+
+    <rect x="55" y="608" width="250" height="22" rx="4" fill="#ecfdf5"/>
+    <text x="65" y="623" font-size="9" font-weight="600" fill="#047857">voice_captions</text>
+    <text x="135" y="623" font-size="8" fill="#6b7280">transcript, tags, audio_url (24h TTL)</text>
+
+    <rect x="55" y="634" width="250" height="22" rx="4" fill="#ecfdf5"/>
+    <text x="65" y="649" font-size="9" font-weight="600" fill="#047857">voice_signatures</text>
+    <text x="148" y="649" font-size="8" fill="#6b7280">big_five, pace, arc, sample_count</text>
+
+    <rect x="55" y="660" width="250" height="22" rx="4" fill="#ecfdf5"/>
+    <text x="65" y="675" font-size="9" font-weight="600" fill="#047857">creator_personas</text>
+    <text x="148" y="675" font-size="8" fill="#6b7280">base_system_prompt, source, confidence</text>
+
+    <rect x="55" y="686" width="250" height="22" rx="4" fill="#ecfdf5"/>
+    <text x="65" y="701" font-size="9" font-weight="600" fill="#047857">mind_post_memories</text>
+    <text x="160" y="701" font-size="8" fill="#6b7280">type, content, importance, arousal</text>
+
+    <rect x="55" y="712" width="250" height="22" rx="4" fill="#ecfdf5"/>
+    <text x="65" y="727" font-size="9" font-weight="600" fill="#047857">credit_ledger + RPC</text>
+    <text x="170" y="727" font-size="8" fill="#6b7280">deduct_credits_atomic (1k/mo)</text>
+
+    <rect x="55" y="738" width="250" height="22" rx="4" fill="#ecfdf5"/>
+    <text x="65" y="753" font-size="9" font-weight="600" fill="#047857">interview_profiles</text>
+    <text x="148" y="753" font-size="8" fill="#6b7280">subtype, target, parsed_json</text>
+
+    <rect x="55" y="764" width="250" height="22" rx="4" fill="#ecfdf5"/>
+    <text x="65" y="779" font-size="9" font-weight="600" fill="#047857">Storage</text>
+    <text x="115" y="779" font-size="8" fill="#6b7280">voice-captions bucket (auto-cleanup 24h)</text>
+  </g>
+
+  <!-- ===== L1+L2 OPTIMIZE PIPELINE (Bottom Center) ===== -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="500" width="440" height="155" rx="12" fill="#fff" stroke="#e879f9" stroke-width="1.5"/>
+    <rect x="380" y="500" width="440" height="40" rx="12" fill="#a855f7"/>
+    <rect x="380" y="520" width="440" height="20" fill="#a855f7"/>
+    <text x="600" y="525" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">L1 + L2 Two-Axis Optimize Pipeline (scenario/optimize)</text>
+
+    <text x="395" y="558" font-size="10" font-weight="700" fill="#86198f">Axis A — Framework (structure)</text>
+    <text x="395" y="572" font-size="9" fill="#a21caf">STAR · PYRAMID_BLUF · NARRATIVE_ARC · RESEARCH_FIT · CASE_NARRATIVE · EMOTIONAL_PACING</text>
+
+    <text x="395" y="595" font-size="10" font-weight="700" fill="#86198f">Axis B — Intensity 0–10 (amplitude)</text>
+    <text x="395" y="609" font-size="9" fill="#a21caf">computeIntensity(sliderDelta) → assertive (≥7) · neutral (4-6) · hesitant (≤3)</text>
+
+    <rect x="395" y="618" width="200" height="28" rx="4" fill="#fae8ff"/>
+    <text x="405" y="636" font-size="9" font-weight="600" fill="#86198f">L1 Gemini Flash</text>
+    <text x="495" y="636" font-size="8" fill="#a21caf">tier-specific prompt</text>
+
+    <rect x="605" y="618" width="200" height="28" rx="4" fill="#fae8ff"/>
+    <text x="615" y="636" font-size="9" font-weight="600" fill="#86198f">L2 tagInjector</text>
+    <text x="695" y="636" font-size="8" fill="#a21caf">paired bracket tags</text>
+  </g>
+
+  <!-- ===== INFRA + CREDIT (Bottom Right) ===== -->
+  <g filter="url(#shadow)">
+    <rect x="880" y="500" width="280" height="155" rx="12" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/>
+    <rect x="880" y="500" width="280" height="40" rx="12" fill="#475569"/>
+    <rect x="880" y="520" width="280" height="20" fill="#475569"/>
+    <text x="1020" y="525" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">INFRA + CREDIT ECONOMY</text>
+
+    <rect x="895" y="550" width="250" height="22" rx="4" fill="#f1f5f9"/>
+    <text x="905" y="565" font-size="10" font-weight="600" fill="#334155">Vercel</text>
+    <text x="945" y="565" font-size="9" fill="#6b7280">Auto-deploy on git push (main)</text>
+
+    <rect x="895" y="576" width="250" height="22" rx="4" fill="#f1f5f9"/>
+    <text x="905" y="591" font-size="10" font-weight="600" fill="#334155">application-ashen-pi.vercel.app</text>
+
+    <rect x="895" y="602" width="250" height="22" rx="4" fill="#f1f5f9"/>
+    <text x="905" y="617" font-size="10" font-weight="600" fill="#334155">Credit cycle</text>
+    <text x="970" y="617" font-size="9" fill="#6b7280">1000/mo · per-user 30d window</text>
+
+    <rect x="895" y="628" width="250" height="22" rx="4" fill="#f1f5f9"/>
+    <text x="905" y="643" font-size="10" font-weight="600" fill="#334155">Per-turn cost</text>
+    <text x="975" y="643" font-size="9" fill="#6b7280">~18 credits (chat full loop)</text>
+  </g>
+
+  <!-- ===== PERSONA · CALIBRATION · STATS row (Bottom Left) ===== -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="675" width="280" height="120" rx="12" fill="#fff" stroke="#FFB59A" stroke-width="1.5"/>
+    <rect x="40" y="675" width="280" height="32" rx="12" fill="#FF4A1C"/>
+    <rect x="40" y="691" width="280" height="16" fill="#FF4A1C"/>
+    <text x="180" y="696" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">CALIBRATION → PERSONA → STATS</text>
+
+    <rect x="55" y="715" width="250" height="22" rx="4" fill="#FFF1ED"/>
+    <text x="65" y="730" font-size="9" font-weight="600" fill="#9C2A0E">5-Round Dialogue</text>
+    <text x="170" y="730" font-size="9" fill="#6b7280">topic picker (overlay)</text>
+
+    <rect x="55" y="741" width="250" height="22" rx="4" fill="#FFF1ED"/>
+    <text x="65" y="756" font-size="9" font-weight="600" fill="#9C2A0E">Big Five → 5 HUD bars</text>
+    <text x="195" y="756" font-size="9" fill="#6b7280">CONF/WARM/HUMOR/CLAR/PRES</text>
+
+    <rect x="55" y="767" width="250" height="22" rx="4" fill="#FFF1ED"/>
+    <text x="65" y="782" font-size="9" font-weight="600" fill="#FF4A1C">+ sliderDelta per scenario</text>
+    <text x="190" y="782" font-size="9" fill="#6b7280">stats shift on each dial change</text>
+  </g>
+
+  <!-- ===== CONNECTION ARROWS ===== -->
+  <line x1="320" y1="275" x2="375" y2="275" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowGray)" stroke-dasharray="6,3"/>
+  <text x="347" y="267" text-anchor="middle" font-size="8" fill="#94a3b8">HTTP</text>
+
+  <line x1="820" y1="275" x2="875" y2="275" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)" stroke-dasharray="6,3"/>
+  <text x="847" y="267" text-anchor="middle" font-size="8" fill="#d97706">API</text>
+
+  <line x1="180" y1="480" x2="180" y2="495" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)" stroke-dasharray="4,3"/>
+  <text x="200" y="492" font-size="8" fill="#10b981">Auth</text>
+
+  <line x1="500" y1="480" x2="280" y2="520" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowGray)" stroke-dasharray="4,3"/>
+  <text x="375" y="498" font-size="8" fill="#94a3b8">CRUD</text>
+
+  <line x1="600" y1="480" x2="600" y2="495" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrowPurple)" stroke-dasharray="4,3"/>
+  <text x="620" y="492" font-size="8" fill="#a855f7">Optimize</text>
+
+  <line x1="180" y1="665" x2="180" y2="675" stroke="#FF4A1C" stroke-width="1.5" marker-end="url(#arrowOrange)" stroke-dasharray="4,3"/>
+</svg>

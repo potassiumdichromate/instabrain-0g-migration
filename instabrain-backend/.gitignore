@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js build artifacts
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing / coverage
+/coverage
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+# (.env.local.example IS tracked — see below)
+!.env.local.example
+
+# OS
+.DS_Store
+Thumbs.db
+*.pem
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Claude Code local user settings (machine-specific absolute paths)
+.claude/settings.local.json
+
+# Quarantine (will move to instabrain-archive in Phase 9, don't commit)
+.legacy-quarantine/
+
+# Phase 0 voice recordings (personal voice content, not for public repo)
+scripts/validation-clips/*.m4a
+scripts/validation-clips/*.mp3
+scripts/validation-clips/*.wav
+
+# Test data that contains real-time deployment IDs
+scripts/validation-clips/*-temp.json
+
+# Research screenshots (will move to instabrain-archive in Phase 9)
+debug/
+
+# Vercel — KEEP project.json tracked so re-link works, but exclude
+# ephemeral build artifacts and caches.
+.vercel/output/
+.vercel/cache/
+
+# Code-graph analysis output (regenerable)
+graphify-out/
+backups/
+
+# Stray Expo config accidentally generated in backend root
+/app.json

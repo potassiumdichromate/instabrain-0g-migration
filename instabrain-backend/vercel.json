@@ -1,0 +1,20 @@
+{
+  "crons": [
+    {
+      "path": "/api/match/cleanup",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/memory/decay",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/voice/audio-cleanup",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/cron/streak-saver",
+      "schedule": "30 13 * * *"
+    }
+  ]
+}

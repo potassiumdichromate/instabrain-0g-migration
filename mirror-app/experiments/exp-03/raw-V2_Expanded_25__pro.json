@@ -1,0 +1,364 @@
+{
+  "vocab_name": "V2_Expanded_25",
+  "vocab": [
+    "thoughtful",
+    "excited",
+    "melancholy",
+    "nervous",
+    "warm",
+    "cold",
+    "whisper",
+    "pause",
+    "chuckle",
+    "laugh",
+    "sigh",
+    "inhale",
+    "exhale",
+    "emphasis",
+    "hesitating",
+    "rushed",
+    "measured",
+    "soft",
+    "loud",
+    "rising-intonation",
+    "falling-intonation",
+    "flat-intonation",
+    "analytical",
+    "assertive",
+    "filler-um",
+    "declarative"
+  ],
+  "model": "pro",
+  "per_clip": {
+    "clip-01.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"我今天想要說一個秘密。其實作業系統的作業，我從來都沒有看過程式碼。\",\n  \"tagged_transcript\": \"[00:00]我今天想要說一個秘密。[00:03][pause] [00:04][whisper]其實作業系統的作業，我從來都沒有看過程式碼。\",\n  \"events\": [\n    {\n      \"time\": \"00:03\",\n      \"tag\": \"pause\",\n      \"evidence\": \"brief silence between phrases\"\n    },\n    {\n      \"time\": \"00:04\",\n      \"tag\": \"whisper\",\n      \"evidence\": \"low volume, unvoiced speech\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "我今天想要說一個秘密。其實作業系統的作業，我從來都沒有看過程式碼。",
+        "tagged_transcript": "[00:00]我今天想要說一個秘密。[00:03][pause] [00:04][whisper]其實作業系統的作業，我從來都沒有看過程式碼。",
+        "events": [
+          {
+            "time": "00:03",
+            "tag": "pause",
+            "evidence": "brief silence between phrases"
+          },
+          {
+            "time": "00:04",
+            "tag": "whisper",
+            "evidence": "low volume, unvoiced speech"
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:05",
+          "tag": "whisper",
+          "text": "其實作業系統的作業我從來都沒有看過程式碼"
+        },
+        {
+          "time": "00:04",
+          "tag": "pause"
+        }
+      ]
+    },
+    "clip-02.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"跟你說一個超荒謬的事，我自己都不敢相信，呵呵，就是我今天在路上撿到一千塊\",\n  \"tagged_transcript\": \"[00:01][excited] 跟你說一個超荒謬的事，我自己都不敢相信，[00:05][chuckle] 呵呵，就是我今天在路上撿到[00:08][emphasis] 一千塊\",\n  \"events\": [\n    {\n      \"time\": \"00:01\",\n      \"tag\": \"excited\",\n      \"evidence\": \"high pitch and energetic delivery throughout the utterance\"\n    },\n    {\n      \"time\": \"00:05\",\n      \"tag\": \"chuckle\",\n      \"evidence\": \"short, breathy laugh\"\n    },\n    {\n      \"time\": \"00:08\",\n      \"tag\": \"emphasis\",\n      \"evidence\": \"sharp increase in pitch and volume on '一千塊'\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "跟你說一個超荒謬的事，我自己都不敢相信，呵呵，就是我今天在路上撿到一千塊",
+        "tagged_transcript": "[00:01][excited] 跟你說一個超荒謬的事，我自己都不敢相信，[00:05][chuckle] 呵呵，就是我今天在路上撿到[00:08][emphasis] 一千塊",
+        "events": [
+          {
+            "time": "00:01",
+            "tag": "excited",
+            "evidence": "high pitch and energetic delivery throughout the utterance"
+          },
+          {
+            "time": "00:05",
+            "tag": "chuckle",
+            "evidence": "short, breathy laugh"
+          },
+          {
+            "time": "00:08",
+            "tag": "emphasis",
+            "evidence": "sharp increase in pitch and volume on '一千塊'"
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:08",
+          "tag": "emphasis",
+          "text": "一千塊"
+        },
+        {
+          "time": "00:05",
+          "tag": "chuckle"
+        }
+      ]
+    },
+    "clip-03.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"嗯, 我現在只想要好好睡個覺。\",\n  \"tagged_transcript\": \"[00:01][thoughtful] 嗯, [00:03][pause] [00:05][melancholy] 我現在只想要好好睡個覺。 [00:09][falling-intonation]\",\n  \"events\": [\n    {\n      \"time\": \"00:01\",\n      \"tag\": \"thoughtful\",\n      \"evidence\": \"Low-pitched, prolonged vocalization.\"\n    },\n    {\n      \"time\": \"00:03\",\n      \"tag\": \"pause\",\n      \"evidence\": \"Brief silence between utterances.\"\n    },\n    {\n      \"time\": \"00:05\",\n      \"tag\": \"melancholy\",\n      \"evidence\": \"Slow pace, low pitch, and weary tone.\"\n    },\n    {\n      \"time\": \"00:09\",\n      \"tag\": \"falling-intonation\",\n      \"evidence\": \"Pitch drops on the final syllable '覺'.\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "嗯, 我現在只想要好好睡個覺。",
+        "tagged_transcript": "[00:01][thoughtful] 嗯, [00:03][pause] [00:05][melancholy] 我現在只想要好好睡個覺。 [00:09][falling-intonation]",
+        "events": [
+          {
+            "time": "00:01",
+            "tag": "thoughtful",
+            "evidence": "Low-pitched, prolonged vocalization."
+          },
+          {
+            "time": "00:03",
+            "tag": "pause",
+            "evidence": "Brief silence between utterances."
+          },
+          {
+            "time": "00:05",
+            "tag": "melancholy",
+            "evidence": "Slow pace, low pitch, and weary tone."
+          },
+          {
+            "time": "00:09",
+            "tag": "falling-intonation",
+            "evidence": "Pitch drops on the final syllable '覺'."
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:02",
+          "tag": "pause"
+        }
+      ]
+    },
+    "clip-04.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"跟你說，我在路上撿到一千塊。\",\n  \"tagged_transcript\": \"[00:01][whisper] 跟你說，我在路上撿到一千塊。\",\n  \"events\": [\n    {\n      \"time\": \"00:01\",\n      \"tag\": \"whisper\",\n      \"evidence\": \"low volume, unvoiced, breathy phonation\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "跟你說，我在路上撿到一千塊。",
+        "tagged_transcript": "[00:01][whisper] 跟你說，我在路上撿到一千塊。",
+        "events": [
+          {
+            "time": "00:01",
+            "tag": "whisper",
+            "evidence": "low volume, unvoiced, breathy phonation"
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:01",
+          "tag": "whisper",
+          "text": "跟你說我在路上撿到"
+        },
+        {
+          "time": "00:04",
+          "tag": "emphasis",
+          "text": "一千塊"
+        }
+      ]
+    },
+    "clip-05.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"唉, 最近都沒有睡好.\",\n  \"tagged_transcript\": \"[00:02][sigh] 唉, [00:04][melancholy] 最近都沒有睡好.\",\n  \"events\": [\n    {\n      \"time\": \"00:02\",\n      \"tag\": \"sigh\",\n      \"evidence\": \"long, audible exhalation with falling pitch\"\n    },\n    {\n      \"time\": \"00:04\",\n      \"tag\": \"melancholy\",\n      \"evidence\": \"low pitch, slow pace, and weary tone\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "唉, 最近都沒有睡好.",
+        "tagged_transcript": "[00:02][sigh] 唉, [00:04][melancholy] 最近都沒有睡好.",
+        "events": [
+          {
+            "time": "00:02",
+            "tag": "sigh",
+            "evidence": "long, audible exhalation with falling pitch"
+          },
+          {
+            "time": "00:04",
+            "tag": "melancholy",
+            "evidence": "low pitch, slow pace, and weary tone"
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:02",
+          "tag": "sigh"
+        },
+        {
+          "time": "00:03",
+          "tag": "pause"
+        }
+      ]
+    },
+    "clip-06.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"你知道什麼行業最不容易受傷嗎? 零售商\",\n  \"tagged_transcript\": \"[00:04.285][rising-intonation] 你知道什麼行業最不容易受傷嗎? [00:05.105][chuckle] 零售商\",\n  \"events\": [\n    {\n      \"time\": \"00:04\",\n      \"tag\": \"rising-intonation\",\n      \"evidence\": \"Pitch rises at the end of the question.\"\n    },\n    {\n      \"time\": \"00:05\",\n      \"tag\": \"chuckle\",\n      \"evidence\": \"A short, breathy laugh precedes the punchline.\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "你知道什麼行業最不容易受傷嗎? 零售商",
+        "tagged_transcript": "[00:04.285][rising-intonation] 你知道什麼行業最不容易受傷嗎? [00:05.105][chuckle] 零售商",
+        "events": [
+          {
+            "time": "00:04",
+            "tag": "rising-intonation",
+            "evidence": "Pitch rises at the end of the question."
+          },
+          {
+            "time": "00:05",
+            "tag": "chuckle",
+            "evidence": "A short, breathy laugh precedes the punchline."
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:05",
+          "tag": "chuckle"
+        }
+      ]
+    },
+    "clip-07.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"好高興我暑假就要去美國了。但我現在沒有什麼錢。\",\n  \"tagged_transcript\": \"[00:01][excited] 好高興我暑假就要去美國了。 [00:05][melancholy] 但我現在沒有什麼錢。 [00:07][sigh]\",\n  \"events\": [\n    {\n      \"time\": \"00:01\",\n      \"tag\": \"excited\",\n      \"evidence\": \"high pitch and energetic delivery\"\n    },\n    {\n      \"time\": \"00:05\",\n      \"tag\": \"melancholy\",\n      \"evidence\": \"low pitch, slow pace, and somber tone\"\n    },\n    {\n      \"time\": \"00:07\",\n      \"tag\": \"sigh\",\n      \"evidence\": \"audible exhalation of breath\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "好高興我暑假就要去美國了。但我現在沒有什麼錢。",
+        "tagged_transcript": "[00:01][excited] 好高興我暑假就要去美國了。 [00:05][melancholy] 但我現在沒有什麼錢。 [00:07][sigh]",
+        "events": [
+          {
+            "time": "00:01",
+            "tag": "excited",
+            "evidence": "high pitch and energetic delivery"
+          },
+          {
+            "time": "00:05",
+            "tag": "melancholy",
+            "evidence": "low pitch, slow pace, and somber tone"
+          },
+          {
+            "time": "00:07",
+            "tag": "sigh",
+            "evidence": "audible exhalation of breath"
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:02",
+          "tag": "excited"
+        },
+        {
+          "time": "00:05",
+          "tag": "melancholy"
+        }
+      ]
+    },
+    "clip-08.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"我一定要贏得這個比賽，然後賺到那15萬。\",\n  \"tagged_transcript\": \"[00:01][exhale] [00:02][assertive] 我 [00:02][emphasis] 一定 [00:03] 要贏得這個比賽， [00:04][pause] [00:05] 然後 [00:05][emphasis] 賺到 [00:05] 那15萬。 [00:06][falling-intonation]\",\n  \"events\": [\n    {\n      \"time\": \"00:01\",\n      \"tag\": \"exhale\",\n      \"evidence\": \"audible breath release before speaking\"\n    },\n    {\n      \"time\": \"00:02\",\n      \"tag\": \"assertive\",\n      \"evidence\": \"firm tone and steady pace throughout the utterance\"\n    },\n    {\n      \"time\": \"00:02\",\n      \"tag\": \"emphasis\",\n      \"evidence\": \"higher pitch and volume on '一定'\"\n    },\n    {\n      \"time\": \"00:04\",\n      \"tag\": \"pause\",\n      \"evidence\": \"brief silence between clauses\"\n    },\n    {\n      \"time\": \"00:05\",\n      \"tag\": \"emphasis\",\n      \"evidence\": \"higher pitch and volume on '賺到'\"\n    },\n    {\n      \"time\": \"00:06\",\n      \"tag\": \"falling-intonation\",\n      \"evidence\": \"pitch drops at the end of the sentence, indicating finality\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "我一定要贏得這個比賽，然後賺到那15萬。",
+        "tagged_transcript": "[00:01][exhale] [00:02][assertive] 我 [00:02][emphasis] 一定 [00:03] 要贏得這個比賽， [00:04][pause] [00:05] 然後 [00:05][emphasis] 賺到 [00:05] 那15萬。 [00:06][falling-intonation]",
+        "events": [
+          {
+            "time": "00:01",
+            "tag": "exhale",
+            "evidence": "audible breath release before speaking"
+          },
+          {
+            "time": "00:02",
+            "tag": "assertive",
+            "evidence": "firm tone and steady pace throughout the utterance"
+          },
+          {
+            "time": "00:02",
+            "tag": "emphasis",
+            "evidence": "higher pitch and volume on '一定'"
+          },
+          {
+            "time": "00:04",
+            "tag": "pause",
+            "evidence": "brief silence between clauses"
+          },
+          {
+            "time": "00:05",
+            "tag": "emphasis",
+            "evidence": "higher pitch and volume on '賺到'"
+          },
+          {
+            "time": "00:06",
+            "tag": "falling-intonation",
+            "evidence": "pitch drops at the end of the sentence, indicating finality"
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:05",
+          "tag": "emphasis",
+          "text": "賺到那十五萬"
+        }
+      ]
+    },
+    "clip-09.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"但我現在針對我的產品真的是一籌莫展啊。唉。\",\n  \"tagged_transcript\": \"[00:02][melancholy] 但我現在針對我的產品 [00:04][emphasis] 真的 [00:04] 是一籌莫展啊。 [00:06][sigh] 唉。\",\n  \"events\": [\n    {\n      \"time\": \"00:02\",\n      \"tag\": \"melancholy\",\n      \"evidence\": \"slow pace, low and falling pitch contour\"\n    },\n    {\n      \"time\": \"00:04\",\n      \"tag\": \"emphasis\",\n      \"evidence\": \"higher pitch and increased volume on '真的'\"\n    },\n    {\n      \"time\": \"00:06\",\n      \"tag\": \"sigh\",\n      \"evidence\": \"audible exhalation expressing frustration\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "但我現在針對我的產品真的是一籌莫展啊。唉。",
+        "tagged_transcript": "[00:02][melancholy] 但我現在針對我的產品 [00:04][emphasis] 真的 [00:04] 是一籌莫展啊。 [00:06][sigh] 唉。",
+        "events": [
+          {
+            "time": "00:02",
+            "tag": "melancholy",
+            "evidence": "slow pace, low and falling pitch contour"
+          },
+          {
+            "time": "00:04",
+            "tag": "emphasis",
+            "evidence": "higher pitch and increased volume on '真的'"
+          },
+          {
+            "time": "00:06",
+            "tag": "sigh",
+            "evidence": "audible exhalation expressing frustration"
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:06",
+          "tag": "sigh"
+        }
+      ]
+    },
+    "clip-10.m4a": {
+      "raw": "{\n  \"plain_transcript\": \"你如果叫我現在要直接說出我這個產品的真實的樣貌是什麼, 我一時還真的想不出來, 我想一下喔。應該就是要做一個模型為主的社交軟體吧, 透過第四個維度去和使用者接觸。\",\n  \"tagged_transcript\": \"[00:02][thoughtful] 你如果叫我現在要直接說出我這個產品的真實的樣貌是什麼, 我一時還真的想不出來, [00:10][thoughtful] 我想一下喔。[00:11][pause] [00:14][measured] 應該就是要做一個模型為主的社交軟體吧, [00:20][declarative] 透過第四個維度去和使用者接觸。\",\n  \"events\": [\n    {\n      \"time\": \"00:02\",\n      \"tag\": \"thoughtful\",\n      \"evidence\": \"Slow pace and slightly hesitant delivery, as if thinking aloud.\"\n    },\n    {\n      \"time\": \"00:10\",\n      \"tag\": \"thoughtful\",\n      \"evidence\": \"Explicitly states '我想一下喔' with a slow, pondering tone.\"\n    },\n    {\n      \"time\": \"00:11\",\n      \"tag\": \"pause\",\n      \"evidence\": \"A noticeable silence for about 2 seconds.\"\n    },\n    {\n      \"time\": \"00:14\",\n      \"tag\": \"measured\",\n      \"evidence\": \"The pace is even and deliberate as the idea is formulated.\"\n    },\n    {\n      \"time\": \"00:20\",\n      \"tag\": \"declarative\",\n      \"evidence\": \"A statement of fact with a neutral, falling intonation.\"\n    }\n  ]\n}",
+      "parsed": {
+        "plain_transcript": "你如果叫我現在要直接說出我這個產品的真實的樣貌是什麼, 我一時還真的想不出來, 我想一下喔。應該就是要做一個模型為主的社交軟體吧, 透過第四個維度去和使用者接觸。",
+        "tagged_transcript": "[00:02][thoughtful] 你如果叫我現在要直接說出我這個產品的真實的樣貌是什麼, 我一時還真的想不出來, [00:10][thoughtful] 我想一下喔。[00:11][pause] [00:14][measured] 應該就是要做一個模型為主的社交軟體吧, [00:20][declarative] 透過第四個維度去和使用者接觸。",
+        "events": [
+          {
+            "time": "00:02",
+            "tag": "thoughtful",
+            "evidence": "Slow pace and slightly hesitant delivery, as if thinking aloud."
+          },
+          {
+            "time": "00:10",
+            "tag": "thoughtful",
+            "evidence": "Explicitly states '我想一下喔' with a slow, pondering tone."
+          },
+          {
+            "time": "00:11",
+            "tag": "pause",
+            "evidence": "A noticeable silence for about 2 seconds."
+          },
+          {
+            "time": "00:14",
+            "tag": "measured",
+            "evidence": "The pace is even and deliberate as the idea is formulated."
+          },
+          {
+            "time": "00:20",
+            "tag": "declarative",
+            "evidence": "A statement of fact with a neutral, falling intonation."
+          }
+        ]
+      },
+      "gt_events": [
+        {
+          "time": "00:11",
+          "tag": "pause"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+/* Mirror Design Tokens — see doc/DESIGN_SYSTEM.md §2 */
+@theme {
+  --color-mirror-bg: #EFEBDE;
+  --color-mirror-paper: #F5F1E4;
+  --color-mirror-ink: #1A1A1A;
+  --color-mirror-ink-50: #1A1A1A80;
+  --color-mirror-accent: #FF4A1C;
+  --color-mirror-accent-t: #FF4A1C1A;
+  --color-mirror-gb-green: #9BBC0F;
+}

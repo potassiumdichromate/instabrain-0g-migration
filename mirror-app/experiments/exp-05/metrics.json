@@ -1,0 +1,64 @@
+{
+  "ranAt": "2026-04-21T07:25:11.200Z",
+  "oneshot": {
+    "mode": "oneshot",
+    "reply": "對啊，[thoughtful] 我覺得有點像新的習慣。像我現在就是拿 Cloud Code AI 去撰寫我最新的 APP，[pause] 我有一個想法，例如面試模擬器。然後就發現很多東西其實可以這樣做。",
+    "geminiMs": 1519,
+    "ttsMs": 13806,
+    "totalMs": 15329,
+    "timeToFirstAudio": 15329,
+    "chunkCount": 1,
+    "pairedTagBreakRisk": 0,
+    "bytes": 1294380,
+    "reply_chars": 101
+  },
+  "streaming": {
+    "mode": "streaming",
+    "reply": "[thoughtful] 嗯，對啊，我覺得它確實是一個新的習慣。 [pause] 就像你說的，[emphasis] 剛開始 [/emphasis] iPhone 出來的時候，大家也都在適應，然後現在都離不開了。 [pause] 我覺得這個轉變， [hesitating] 其實我現在也還在適應。",
+    "firstTokenMs": 2310,
+    "totalMs": 11325,
+    "timeToFirstAudio": 4680,
+    "chunkCount": 3,
+    "pairedTagBreakRisk": 0,
+    "chunks": [
+      {
+        "idx": 1,
+        "file": "sse_chunk_01.wav",
+        "text": "[thoughtful] 嗯，對啊，我覺得它確實是一個新的習慣。",
+        "ttsMs": 2369,
+        "bytes": 413740,
+        "elapsedAtPlayable": 4680
+      },
+      {
+        "idx": 2,
+        "file": "sse_chunk_02.wav",
+        "text": "[pause] 就像你說的，[emphasis] 剛開始 [/emphasis] iPhone 出來的時候，大家也都在適應，然後現在都離不開了。",
+        "ttsMs": 3914,
+        "bytes": 798764,
+        "elapsedAtPlayable": 8595
+      },
+      {
+        "idx": 3,
+        "file": "sse_chunk_03.wav",
+        "text": "[pause] 我覺得這個轉變， [hesitating] 其實我現在也還在適應。",
+        "ttsMs": 2730,
+        "bytes": 540716,
+        "elapsedAtPlayable": 11325
+      }
+    ],
+    "totalBytes": 1753220,
+    "reply_chars": 147
+  },
+  "comparison": {
+    "timeToFirstAudio_oneshot": 15329,
+    "timeToFirstAudio_streaming": 4680,
+    "timeToFirstAudio_savedMs": 10649,
+    "timeToFirstAudio_savedPct": "69.5%",
+    "totalEnd_oneshot": 15329,
+    "totalEnd_streaming": 11325,
+    "totalEnd_diffMs": -4004,
+    "fishApiCalls_oneshot": 1,
+    "fishApiCalls_streaming": 3,
+    "pairedTagBreakRisk": 0
+  }
+}

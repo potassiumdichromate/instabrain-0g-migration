@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-04-08T02:11:29.483Z",
+  "prompt_version": "v2-emphasis-hardened",
+  "total_cost_usd": 0.051000000000000004,
+  "per_clip": {
+    "clip-02.m4a": {
+      "ground_truth": {
+        "filename": "clip-02.m4a",
+        "duration_sec": null,
+        "target_events": [
+          "emphasis",
+          "chuckle"
+        ],
+        "prompt_idea": "Describe the most ridiculous thing that happened to you this week, hit one word HARD.",
+        "events": [
+          {
+            "time": "00:08",
+            "tag": "emphasis",
+            "text": "一千塊"
+          },
+          {
+            "time": "00:05",
+            "tag": "chuckle"
+          }
+        ]
+      },
+      "gemini_pro": {
+        "raw": "{\n  \"plain_transcript\": \"跟你說一個超荒謬的事, 我自己都不敢相信, 呵呵呵, 就是我今天在路上撿到一千塊\",\n  \"tagged_transcript\": \"[00:01] 跟你說一個 [00:02][emphasis] 超荒謬的事, [00:03] 我自己都不敢相信, [00:05][chuckle] 呵呵呵, [00:06][excited] 就是我今天在路上撿到 [00:08][emphasis] 一千塊。\",\n  \"events\": [\n    {\n      \"time\": \"00:02\",\n      \"tag\": \"emphasis\",\n      \"text\": \"超荒謬\",\n      \"evidence\": \"higher pitch and increased amplitude on the phrase\"\n    },\n    {\n      \"time\": \"00:05\",\n      \"tag\": \"chuckle\",\n      \"evidence\": \"breathy, rhythmic vocalization\"\n    },\n    {\n      \"time\": \"00:06\",\n      \"tag\": \"excited\",\n      \"evidence\": \"faster pace and higher overall pitch\"\n    },\n    {\n      \"time\": \"00:08\",\n      \"tag\": \"emphasis\",\n      \"text\": \"一千塊\",\n      \"evidence\": \"sharp pitch jump and peak amplitude on the phrase\"\n    }\n  ]\n}",
+        "parsed": {
+          "plain_transcript": "跟你說一個超荒謬的事, 我自己都不敢相信, 呵呵呵, 就是我今天在路上撿到一千塊",
+          "tagged_transcript": "[00:01] 跟你說一個 [00:02][emphasis] 超荒謬的事, [00:03] 我自己都不敢相信, [00:05][chuckle] 呵呵呵, [00:06][excited] 就是我今天在路上撿到 [00:08][emphasis] 一千塊。",
+          "events": [
+            {
+              "time": "00:02",
+              "tag": "emphasis",
+              "text": "超荒謬",
+              "evidence": "higher pitch and increased amplitude on the phrase"
+            },
+            {
+              "time": "00:05",
+              "tag": "chuckle",
+              "evidence": "breathy, rhythmic vocalization"
+            },
+            {
+              "time": "00:06",
+              "tag": "excited",
+              "evidence": "faster pace and higher overall pitch"
+            },
+            {
+              "time": "00:08",
+              "tag": "emphasis",
+              "text": "一千塊",
+              "evidence": "sharp pitch jump and peak amplitude on the phrase"
+            }
+          ]
+        },
+        "uploaded_name": "files/m3j8z5hjlgqp",
+        "cost_usd": 0.017
+      }
+    },
+    "clip-04.m4a": {
+      "ground_truth": {
+        "filename": "clip-04.m4a",
+        "duration_sec": null,
+        "target_events": [
+          "whisper",
+          "emphasis"
+        ],
+        "prompt_idea": "Confess something quietly, then suddenly emphasize one word loudly.",
+        "events": [
+          {
+            "time": "00:01",
+            "tag": "whisper",
+            "text": "跟你說我在路上撿到"
+          },
+          {
+            "time": "00:04",
+            "tag": "emphasis",
+            "text": "一千塊"
+          }
+        ]
+      },
+      "gemini_pro": {
+        "raw": "{\n  \"plain_transcript\": \"跟你說, 我在路上撿到1000塊\",\n  \"tagged_transcript\": \"[00:01][whisper] 跟你說, 我在路上撿到1000塊\",\n  \"events\": [\n    {\n      \"time\": \"00:01\",\n      \"tag\": \"whisper\",\n      \"evidence\": \"low amplitude, breathy phonation\"\n    }\n  ]\n}",
+        "parsed": {
+          "plain_transcript": "跟你說, 我在路上撿到1000塊",
+          "tagged_transcript": "[00:01][whisper] 跟你說, 我在路上撿到1000塊",
+          "events": [
+            {
+              "time": "00:01",
+              "tag": "whisper",
+              "evidence": "low amplitude, breathy phonation"
+            }
+          ]
+        },
+        "uploaded_name": "files/bhfr8v3mqqrj",
+        "cost_usd": 0.017
+      }
+    },
+    "clip-08.m4a": {
+      "ground_truth": {
+        "filename": "clip-08.m4a",
+        "duration_sec": null,
+        "target_events": [
+          "emphasis"
+        ],
+        "prompt_idea": "State a strong belief. Hit the key word with force.",
+        "events": [
+          {
+            "time": "00:05",
+            "tag": "emphasis",
+            "text": "賺到那十五萬"
+          }
+        ]
+      },
+      "gemini_pro": {
+        "raw": "{\n  \"plain_transcript\": \"我一定要贏得這個比賽，然後賺到那15萬。\",\n  \"tagged_transcript\": \"[00:02][soft] 我一定要贏得這個比賽， [00:04][pause] 然後賺到那 [00:05][emphasis] 15萬。\",\n  \"events\": [\n    {\n      \"time\": \"00:02\",\n      \"tag\": \"soft\",\n      \"evidence\": \"low amplitude and breathy voice quality\"\n    },\n    {\n      \"time\": \"00:04\",\n      \"tag\": \"pause\",\n      \"evidence\": \"brief silence between clauses\"\n    },\n    {\n      \"time\": \"00:05\",\n      \"tag\": \"emphasis\",\n      \"text\": \"15萬\",\n      \"evidence\": \"increased amplitude and pitch on the phrase\"\n    }\n  ]\n}",
+        "parsed": {
+          "plain_transcript": "我一定要贏得這個比賽，然後賺到那15萬。",
+          "tagged_transcript": "[00:02][soft] 我一定要贏得這個比賽， [00:04][pause] 然後賺到那 [00:05][emphasis] 15萬。",
+          "events": [
+            {
+              "time": "00:02",
+              "tag": "soft",
+              "evidence": "low amplitude and breathy voice quality"
+            },
+            {
+              "time": "00:04",
+              "tag": "pause",
+              "evidence": "brief silence between clauses"
+            },
+            {
+              "time": "00:05",
+              "tag": "emphasis",
+              "text": "15萬",
+              "evidence": "increased amplitude and pitch on the phrase"
+            }
+          ]
+        },
+        "uploaded_name": "files/qtwgc4lrp03u",
+        "cost_usd": 0.017
+      }
+    }
+  }
+}

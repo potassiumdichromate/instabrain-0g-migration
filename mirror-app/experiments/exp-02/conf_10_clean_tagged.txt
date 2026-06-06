@@ -1,0 +1,1 @@
+[measured] 大家好，我是 [emphasis]蔡秉瑞。我現在就讀 [emphasis]台灣大學 資工學習碩士班一年級。我目前負責 [emphasis]HCI Lab 的 [emphasis]人機互動研究專題。我正在 [emphasis]開發 一個能有效克隆聲音及個性的語音模型。[loud] 我確信該應用將符合公司的期待。 謝謝。

@@ -1,0 +1,134 @@
+{
+  "_README": [
+    "Phase 0 ground-truth annotations for the Voice Style Captioning validation experiment.",
+    "Source: instabrain-ios/record/Voice_Style_Captioning_Execution_Plan.md §0.1",
+    "",
+    "INSTRUCTIONS FOR FOUNDER:",
+    "1. Record 10 clips (30-60s each) into this folder as clip-01.m4a, clip-02.m4a, ... clip-10.m4a",
+    "   (.wav and .mp3 also work; if you change extension, also update `filename` per clip below.)",
+    "2. Each clip has a `target_events` array describing WHAT you should perform during recording.",
+    "   This is your script — try to actually do those things at distinct moments.",
+    "3. After recording, listen back and fill in the `events` array with the ACTUAL timestamps",
+    "   you observe. Use [MM:SS] format. The Gemini validator will be scored against `events`.",
+    "4. Be honest — if a chuckle came out as a half-laugh, tag it as `chuckle` not `laugh`.",
+    "   If you skipped or fluffed a target event, remove it from `events` (don't fake annotations).",
+    "5. The `text` field on a tagged event is the transcript word(s) immediately following the event.",
+    "   Optional but improves Gemini's text-localization scoring.",
+    "",
+    "TARGET DISTRIBUTION (totals across all 10 clips, per the plan):",
+    "  whisper x2, pause x3 (>700ms), chuckle x2, emphasis x3, sigh x2, tone-shift x1 = 13 events",
+    "",
+    "ALLOWED TAGS (canonical list — match these exactly):",
+    "  whisper, pause, chuckle, laugh, sigh, inhale, exhale,",
+    "  emphasis, thoughtful, excited, melancholy, nervous, hesitating,",
+    "  rushed, measured, soft, loud, warm, cold,",
+    "  rising-intonation, falling-intonation, flat-intonation"
+  ],
+
+  "clip-01.m4a": {
+    "filename": "clip-01.m4a",
+    "duration_sec": null,
+    "target_events": ["whisper", "pause"],
+    "prompt_idea": "Tell a small secret you've never told anyone, then trail off mid-sentence.",
+    "events": [
+      {"time": "00:05", "tag": "whisper", "text": "其實作業系統的作業我從來都沒有看過程式碼"},
+      {"time": "00:04", "tag": "pause"}
+    ]
+  },
+
+  "clip-02.m4a": {
+    "filename": "clip-02.m4a",
+    "duration_sec": null,
+    "target_events": ["emphasis", "chuckle"],
+    "prompt_idea": "Describe the most ridiculous thing that happened to you this week, hit one word HARD.",
+    "events": [
+      {"time": "00:08", "tag": "emphasis", "text": "一千塊"},
+      {"time": "00:05", "tag": "chuckle"}
+    ]
+  },
+
+  "clip-03.m4a": {
+    "filename": "clip-03.m4a",
+    "duration_sec": null,
+    "target_events": ["pause"],
+    "prompt_idea": "Answer 'what do you actually want?' — let yourself stop and think for >1s.",
+    "events": [
+      {"time": "00:02", "tag": "pause"}
+    ]
+  },
+
+  "clip-04.m4a": {
+    "filename": "clip-04.m4a",
+    "duration_sec": null,
+    "target_events": ["whisper", "emphasis"],
+    "prompt_idea": "Confess something quietly, then suddenly emphasize one word loudly.",
+    "events": [
+      {"time": "00:01", "tag": "whisper", "text": "跟你說我在路上撿到"},
+      {"time": "00:04", "tag": "emphasis", "text": "一千塊"}
+    ]
+  },
+
+  "clip-05.m4a": {
+    "filename": "clip-05.m4a",
+    "duration_sec": null,
+    "target_events": ["sigh", "pause"],
+    "prompt_idea": "Talk about something that drains you. Let an audible sigh come through, then pause.",
+    "events": [
+      {"time": "00:02", "tag": "sigh"},
+      {"time": "00:03", "tag": "pause"}
+    ]
+  },
+
+  "clip-06.m4a": {
+    "filename": "clip-06.m4a",
+    "duration_sec": null,
+    "target_events": ["chuckle"],
+    "prompt_idea": "Tell a joke or remember something funny — let yourself chuckle naturally mid-sentence.",
+    "events": [
+      {"time": "00:05", "tag": "chuckle"}
+    ]
+  },
+
+  "clip-07.m4a": {
+    "filename": "clip-07.m4a",
+    "duration_sec": null,
+    "target_events": ["excited", "melancholy"],
+    "comment": "This is the tone-shift clip. Start cheerful/excited, then mid-clip pivot to a heavier topic.",
+    "prompt_idea": "Start by talking about something you're looking forward to, then shift into a memory that's bittersweet.",
+    "events": [
+      {"time": "00:02", "tag": "excited"},
+      {"time": "00:05", "tag": "melancholy"}
+    ]
+  },
+
+  "clip-08.m4a": {
+    "filename": "clip-08.m4a",
+    "duration_sec": null,
+    "target_events": ["emphasis"],
+    "prompt_idea": "State a strong belief. Hit the key word with force.",
+    "events": [
+      {"time": "00:05", "tag": "emphasis", "text": "賺到那十五萬"}
+    ]
+  },
+
+  "clip-09.m4a": {
+    "filename": "clip-09.m4a",
+    "duration_sec": null,
+    "target_events": ["sigh"],
+    "prompt_idea": "Talk about a disappointment. Let a tired sigh out naturally.",
+    "events": [
+      {"time": "00:06", "tag": "sigh"}
+    ]
+  },
+
+  "clip-10.m4a": {
+    "filename": "clip-10.m4a",
+    "duration_sec": null,
+    "target_events": ["pause"],
+    "comment": "The 3rd pause. Make this one long — at least 1.5s of silence mid-thought.",
+    "prompt_idea": "Try to articulate a feeling you don't have the words for. Stop, search, continue.",
+    "events": [
+      {"time": "00:11", "tag": "pause"}
+    ]
+  }
+}

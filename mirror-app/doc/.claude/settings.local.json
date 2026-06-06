@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Gamma__generate",
+      "WebFetch(domain:raw.githubusercontent.com)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "filesystem",
+    "github",
+    "supabase",
+    "playwright"
+  ]
+}

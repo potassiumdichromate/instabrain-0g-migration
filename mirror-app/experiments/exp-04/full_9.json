@@ -1,0 +1,21 @@
+{
+  "optimized": "大家好,我是蔡秉瑞。我畢業於國立陽明交通大學電子物理系。我在中研院實習,專注於NLP lab的自然語言處理研究。我的研究領域涵蓋語音模型建模與低資源語音模型訓練。我致力於在貴校繼續深造。謝謝。",
+  "adjustments": [
+    "刪除 3 處 hedge token：「然後」",
+    "刪除 hedge token：「也有」",
+    "刪除 hedge token：「比較多的像是」",
+    "弱動詞「希望」替換為強動詞「致力於」",
+    "將「實習過的相關經驗」精簡為「實習」",
+    "將「在研究」替換為「研究領域涵蓋」"
+  ],
+  "emphasis_terms": [
+    "蔡秉瑞",
+    "國立陽明交通大學電子物理系",
+    "中研院實習",
+    "NLP lab自然語言處理",
+    "語音模型建模",
+    "低資源語音模型訓練"
+  ],
+  "loud_segment": "我致力於在貴校繼續深造。",
+  "tagged": "[measured] 大家好,我是[emphasis]蔡秉瑞[/emphasis]。我畢業於[emphasis]國立陽明交通大學電子物理系[/emphasis]。我在[emphasis]中研院實習[/emphasis],專注於NLP lab的自然語言處理研究。我的研究領域涵蓋[emphasis]語音模型建模[/emphasis]與[emphasis]低資源語音模型訓練[/emphasis]。[loud] 我致力於在貴校繼續深造。 [/loud]謝謝。"
+}

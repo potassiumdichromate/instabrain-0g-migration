@@ -1,0 +1,99 @@
+=========================================================================
+ App Store Connect — Copy-Paste Pack — Mirror 1.0.2
+=========================================================================
+
+Build:   21 (auto)
+Version: 1.0.2
+Date:    2026-05-15
+Theme:   Push notifications — Journal reminders + Streak-saver
+
+Each block below sits between "<<<" and ">>>" — copy the inner content
+straight into the matching ASC field.
+
+
+=========================================================================
+ 1. What's New in This Version  (per-version, requires re-submission)
+=========================================================================
+
+─── 繁體中文 (Primary) ───────────────────────────────────────────────────
+<<<
+1.0.2 — 溫和的提醒，留住每天的聲音
+• 全新推播通知系統：每天溫和的紀錄提醒（你選時間，晚上 10 點後不打擾）
+• Streak 保護：連續紀錄快斷的晚上 9:30，輕推一下幫你留住今天
+• Settings → 推播通知：可開關每個類別、選提醒時間、選面試練習頻率
+• 文案池含 82 條 zh-TW / en / ja 範本，5 天不重複同一句
+• 新使用者在第一次聽到自己 cloned voice 那一刻，會優雅地詢問通知權限
+>>>
+
+─── English ─────────────────────────────────────────────────────────────
+<<<
+1.0.2 — Gentle reminders, kept in your own voice
+• New push notifications: warm daily journal reminders (you pick the time, quiet from 10 PM to 7 AM)
+• Streak Saver: a soft nudge at 9:30 PM if your streak is about to break
+• Settings → Notifications: toggle channels, pick reminder time, choose interview cadence
+• Library of 82 zh-TW / en / ja templates with a 5-day no-repeat rule
+• New users see an elegant permission prompt the first time they hear their cloned voice
+>>>
+
+─── 日本語 ───────────────────────────────────────────────────────────────
+<<<
+1.0.2 — 優しいリマインダーで、毎日の声を残す
+• プッシュ通知が登場：毎日の優しいジャーナルリマインダー（時間はあなたが選択、22時〜7時は静音）
+• ストリーク保護：連続記録が途切れそうな夜21:30に、そっとお知らせ
+• 設定 → 通知：チャンネルの ON/OFF、リマインダー時刻、面接練習の頻度を選択可能
+• 82種類の zh-TW / en / ja テンプレート、5日間同じ文は出ません
+• 初めて自分のクローン音声を聴いた瞬間に、丁寧に通知許可をご案内
+>>>
+
+
+=========================================================================
+ 2. Reviewer Notes additions  (App Review Information → Notes)
+=========================================================================
+
+Append to existing 1.0.1 Reviewer Notes:
+
+<<<
+1.0.2 adds push notifications:
+• Permission prompt fires AFTER the user hears their cloned voice in the
+  onboarding aha screen (not on launch). This is by design — we want
+  reviewers to see the contextual priming sheet, not a cold ask.
+• 3 notification categories: Journal (local daily reminder), Streak Saver
+  (server-side push from /api/cron/streak-saver, daily at 13:30 UTC),
+  Interview (local weekly reminder, opt-in).
+• All notifications are user-controllable in Studio → Notifications.
+• timeSensitive interruption level is used only for streak-saver pushes,
+  justified because users explicitly opt into streak tracking.
+• No background data collection. No notifications without user consent.
+
+To verify in review:
+1. Sign in with the test account (see 1.0.1 Reviewer Notes above).
+2. Complete onboarding through the aha screen — tap the "after" play
+   button to hear the cloned voice; the priming sheet appears 2 seconds
+   after audio ends.
+3. From Studio → Notifications, toggle and verify channel controls.
+>>>
+
+
+=========================================================================
+ 3. Categories  (unchanged from 1.0.1)
+=========================================================================
+
+Primary category   : Education
+Secondary category : Productivity
+
+
+=========================================================================
+ ASC navigation cheatsheet — paste-order
+=========================================================================
+
+URL: https://appstoreconnect.apple.com/apps/6764643543
+
+Sidebar → "App Store" → "+ Version or Platform" → 1.0.2
+
+  1. What's New in This Version → block #1 (per locale)
+  2. App Review Information → Notes → append block #2 to existing notes
+  3. Build → select build 21 (1.0.2) once it finishes processing
+  4. Top-right "Add for Review" → "Submit to App Review"
+
+Promotional Text, Subtitle, Keywords, Description from 1.0.1 carry over
+unless you explicitly want to change them.

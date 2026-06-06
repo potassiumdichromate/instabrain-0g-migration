@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 640" width="880" height="640" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="880" height="640" fill="#FAFAF8"/>
+
+  <!-- Title -->
+  <text x="440" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#111111">Mirror — Competitive Positioning</text>
+  <text x="440" y="54" text-anchor="middle" font-size="11" fill="#999999" letter-spacing="0.5">Voice Coaching Landscape · 2026</text>
+
+  <!-- ──────────────────────────────────────────
+       CHART AREA  x=180..780  y=80..545
+       Center      x=480       y=312
+  ────────────────────────────────────────── -->
+
+  <!-- Quadrant fills -->
+  <rect x="180" y="80"  width="300" height="232" fill="#F4F4F2"/>
+  <rect x="480" y="80"  width="300" height="232" fill="#FFF6EC"/>
+  <rect x="180" y="312" width="300" height="233" fill="#EEEDEB"/>
+  <rect x="480" y="312" width="300" height="233" fill="#F4F4F2"/>
+
+  <!-- Chart border -->
+  <rect x="180" y="80" width="600" height="465" fill="none" stroke="#CCCCCC" stroke-width="1.2"/>
+
+  <!-- Dividers -->
+  <line x1="180" y1="312" x2="780" y2="312" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="5,4"/>
+  <line x1="480" y1="80"  x2="480" y2="545" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="5,4"/>
+
+  <!-- Target quadrant highlight -->
+  <rect x="481" y="81" width="297" height="230" fill="none" stroke="#E07B10" stroke-width="1.8" stroke-dasharray="7,5" rx="3" opacity="0.5"/>
+
+  <!-- ── X AXIS (extends beyond chart left/right) ── -->
+  <line x1="128" y1="312" x2="834" y2="312" stroke="#888888" stroke-width="1.5"/>
+  <polygon points="128,308 120,312 128,316" fill="#888888"/>
+  <polygon points="834,308 842,312 834,316" fill="#888888"/>
+  <text x="120" y="330" text-anchor="middle" font-size="11" fill="#555555" font-weight="500">抽象文字建議</text>
+  <text x="842" y="330" text-anchor="middle" font-size="11" fill="#555555" font-weight="500">具體聲音參照</text>
+
+  <!-- ── Y AXIS (tip at y=72, clear of subtitle at y=54) ── -->
+  <line x1="480" y1="553" x2="480" y2="72" stroke="#888888" stroke-width="1.5"/>
+  <polygon points="476,72 480,64 484,72" fill="#888888"/>
+  <polygon points="476,553 480,561 484,553" fill="#888888"/>
+  <text transform="translate(108,196) rotate(-90)" text-anchor="middle" font-size="11" fill="#555555" font-weight="500">你自己的聲音</text>
+  <text transform="translate(108,435) rotate(-90)" text-anchor="middle" font-size="11" fill="#555555" font-weight="500">通用模型</text>
+
+  <!-- Quadrant corner labels -->
+  <text x="190" y="97"  font-size="9" fill="#BBBBBB" font-style="italic">個人化 · 抽象回饋</text>
+  <text x="490" y="97"  font-size="9" fill="#D4740A" font-style="italic" font-weight="600">← Mirror 的目標區域</text>
+  <text x="190" y="329" font-size="9" fill="#BBBBBB" font-style="italic">通用 · 抽象回饋</text>
+  <text x="490" y="329" font-size="9" fill="#BBBBBB" font-style="italic">通用 · 聲音化</text>
+
+  <!-- ══════════════════════════════════════════
+       DATA POINTS
+  ══════════════════════════════════════════ -->
+
+  <!-- ── 朋友/家人練習  GREEN  upper-left ── -->
+  <circle cx="225" cy="182" r="7" fill="#2E9E62"/>
+  <text x="238" y="178" font-size="10.5" fill="#1A6040" font-weight="500">朋友 / 家人練習</text>
+  <text x="238" y="191" font-size="9"    fill="#777777">個人化但回饋口頭抽象</text>
+
+  <!-- ── YouTube  GREEN  lower-left ── -->
+  <circle cx="218" cy="395" r="7" fill="#2E9E62"/>
+  <text x="231" y="391" font-size="10.5" fill="#1A6040" font-weight="500">YouTube 範例</text>
+  <text x="231" y="404" font-size="9"    fill="#777777">觀察他人，非自己聲音</text>
+
+  <!-- ── AI Coaching App Cluster  BLUE  lower-left ── -->
+  <text x="294" y="420" text-anchor="middle" font-size="8.5" fill="#3A6CB8" font-style="italic">AI coaching apps</text>
+
+  <circle cx="245" cy="435" r="6" fill="#4272B8"/>
+  <text x="254" y="431" font-size="10" fill="#1A3F80">Yoodli</text>
+
+  <circle cx="270" cy="455" r="6" fill="#4272B8"/>
+  <text x="279" y="451" font-size="10" fill="#1A3F80">Orai</text>
+
+  <circle cx="308" cy="462" r="6" fill="#4272B8"/>
+  <text x="317" y="458" font-size="10" fill="#1A3F80">Speeko</text>
+
+  <circle cx="345" cy="447" r="6" fill="#4272B8"/>
+  <text x="354" y="443" font-size="10" fill="#1A3F80">Huru.ai</text>
+
+  <!-- ── VoiceCoach CHI  PURPLE  lower-left ── -->
+  <circle cx="358" cy="393" r="7" fill="#7B5EA7"/>
+  <text x="371" y="389" font-size="10.5" fill="#4A2A80" font-weight="500">VoiceCoach (CHI)</text>
+  <text x="371" y="402" font-size="9"    fill="#777777">音調/語速分析，無個人聲音</text>
+
+  <!-- ── ElevenLabs  RED  upper-right (lower-center of quadrant, away from Mirror) ── -->
+  <circle cx="525" cy="235" r="7" fill="#C05050"/>
+  <text x="525" y="220" text-anchor="middle" font-size="10.5" fill="#802020" font-weight="500">ElevenLabs</text>
+  <text x="525" y="232" text-anchor="middle" font-size="9"    fill="#777777">語音複製，非 coaching</text>
+
+  <!-- ── MIRROR  ORANGE  upper-right corner ── -->
+  <circle cx="706" cy="118" r="20" fill="#E07B10" opacity="0.12"/>
+  <circle cx="706" cy="118" r="10" fill="#E07B10"/>
+  <text x="706" y="122" text-anchor="middle" font-size="11" fill="white" font-weight="700">★</text>
+  <!-- Label: left of dot, above -->
+  <text x="692" y="105" text-anchor="end" font-size="13" font-weight="700" fill="#C06B00">Mirror</text>
+  <!-- Badge: below dot -->
+  <rect x="648" y="132" width="118" height="18" fill="#FFF0E0" rx="3" stroke="#E8A060" stroke-width="0.8"/>
+  <text x="707" y="144" text-anchor="middle" font-size="9.5" fill="#C06B00" font-weight="500">目前市場空缺</text>
+
+  <!-- ══════════════════════════════════════════
+       LEGEND  (lower-right quadrant, inside chart)
+  ══════════════════════════════════════════ -->
+  <rect x="585" y="330" width="185" height="112" fill="white" stroke="#DDDDDD" stroke-width="1" rx="5"/>
+  <text x="677" y="348" text-anchor="middle" font-size="10" fill="#888888" font-weight="600" letter-spacing="0.5">LEGEND</text>
+
+  <circle cx="603" cy="363" r="5" fill="#2E9E62"/>
+  <text x="615" y="367" font-size="10" fill="#333333">人工方法（朋友、YouTube）</text>
+
+  <circle cx="603" cy="381" r="5" fill="#4272B8"/>
+  <text x="615" y="385" font-size="10" fill="#333333">AI 語音教練 App</text>
+
+  <circle cx="603" cy="399" r="5" fill="#7B5EA7"/>
+  <text x="615" y="403" font-size="10" fill="#333333">學術研究（CHI）</text>
+
+  <circle cx="603" cy="417" r="5" fill="#C05050"/>
+  <text x="615" y="421" font-size="10" fill="#333333">語音複製技術（非教練）</text>
+
+  <circle cx="603" cy="435" r="6" fill="#E07B10"/>
+  <text x="615" y="439" font-size="10" fill="#C06B00" font-weight="600">Mirror（目標位置）</text>
+
+</svg>
